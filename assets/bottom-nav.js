@@ -25,7 +25,7 @@
     ['beliefs.html', 'What we believe', 'Our statement of faith'],
     ['locations.html', 'Locations', 'Kuwait City, Fahaheel, Bethel'],
     ['testimonies.html', 'Testimonies', 'Stories of God at work'],
-    ['achievements.html', 'Achievements', 'Milestones since 1990']
+    ['achievements.html', 'Projects & achievements', 'Church projects and milestones']
   ];
   var CONNECT = [
     ['salvation.html', 'Road to salvation', 'Begin a life with Jesus'],
