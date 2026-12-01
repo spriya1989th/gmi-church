@@ -934,3 +934,26 @@ form .btn { padding: 11px 20px; }
   .yt-list li { scroll-snap-align: start; }
   .yt-list button { grid-template-columns: 1fr; gap: 8px; }
 }
+
+/* Promise band: yearly promise (left) + today's promise (right) */
+.promise .wrap.promise-grid.has-today { max-width: var(--wrap); }
+.promise-grid.has-today { display: grid; grid-template-columns: 1fr 1fr; gap: 0; text-align: left; }
+.promise-grid.has-today .promise-col { padding: 0 clamp(20px, 3.5vw, 48px); }
+.promise-grid.has-today .promise-col:first-child { padding-left: 0; }
+.promise-grid.has-today .promise-col:last-child { padding-right: 0; border-left: 1px solid rgba(var(--white-rgb), .14); }
+.promise-today .eyebrow { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.promise-date { color: var(--sand); letter-spacing: .06em; }
+@media (max-width: 760px) {
+  .promise-grid.has-today { grid-template-columns: 1fr; text-align: center; }
+  .promise-grid.has-today .promise-col { padding: 0; }
+  .promise-grid.has-today .promise-col:last-child { border-left: 0; border-top: 1px solid rgba(var(--white-rgb), .14); margin-top: 20px; padding-top: 20px; }
+  .promise-today .eyebrow { justify-content: center; }
+}
+.promise.has-today .promise-year { text-align: left; padding-left: max(var(--gutter), calc((100% - var(--wrap)) / 2 + var(--gutter))); }
+.promise footer { flex-wrap: wrap; justify-content: inherit; }
+.promise cite { white-space: nowrap; }
+@media (max-width: 760px) {
+  .promise.has-today .promise-year { text-align: center; padding-left: 0; }
+  .promise footer { justify-content: center; }
+  .promise-watch { flex-basis: 100%; justify-content: center; margin: 4px 0 0; }
+}
