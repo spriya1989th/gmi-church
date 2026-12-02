@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Members area · Grace Ministries International</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Sign in to the GMI members area to keep your details, family and baptism records up to date.">
+<meta property="og:title" content="Members area · GMI Church Kuwait">
+<meta property="og:description" content="Sign in to the GMI members area to keep your details, family and baptism records up to date.">
+<meta name="theme-color" content="#0b1830">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+Sinhala:wght@500&family=Noto+Sans+Tamil:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
+<style>
+.portal { max-width: 1120px; margin: 0 auto; }
+/* reset the site-wide form card styling inside the members area */
+.portal form { background: none; box-shadow: none; padding: 0; border-radius: 0; max-width: none; justify-self: stretch; width: auto; }
+.portal form.p-card { background: var(--white); padding: clamp(20px, 3vw, 28px); border-radius: 20px; box-shadow: 0 20px 50px -40px rgba(var(--navy-deep-rgb), .5); }
+.portal form label { letter-spacing: 0; text-transform: none; font-size: .9rem; font-weight: 600; color: var(--navy); }
+.portal form label.check { font-weight: 500; color: var(--ink, #14233d); }
+.p-auth { max-width: 460px; margin: 0 auto; background: var(--white); border-radius: 22px; padding: clamp(24px, 4vw, 40px); box-shadow: 0 30px 70px -40px rgba(var(--navy-deep-rgb), .45); }
+.p-auth h2 { margin: 0 0 6px; font-size: clamp(1.5rem, 3vw, 1.9rem); color: var(--navy); }
+.p-auth > p { color: var(--muted); margin: 0 0 20px; }
+.p-auth .alt { margin: 18px 0 0; font-size: .95rem; color: var(--muted); display: grid; gap: 8px; }
+.p-auth .alt a, .p-link { color: var(--green); font-weight: 600; background: none; border: 0; padding: 0; cursor: pointer; font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.p-link.danger { color: #b42318; }
+.p-form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
+.p-auth form { display: grid; gap: 14px; }
+.portal label { display: grid; gap: 6px; font-size: .88rem; font-weight: 600; color: var(--navy); }
+.portal label.check { display: flex; gap: 10px; align-items: center; font-weight: 500; }
+.portal label.check input { width: 20px; height: 20px; accent-color: var(--green); }
+.portal input:not([type=checkbox]):not([type=file]), .portal select, .portal textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 1rem; font-weight: 400; color: var(--ink, #14233d); padding: 12px 14px; border: 1.5px solid rgba(var(--navy-rgb), .18); border-radius: 12px; background: #fff; min-height: 48px; }
+.portal input:focus, .portal select:focus, .portal textarea:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 4px rgba(var(--green-rgb), .15); }
+.portal input[readonly] { background: var(--beige); }
+.pw { position: relative; display: block; }
+.pw input { padding-right: 72px !important; }
+.pw-toggle { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); border: 0; background: var(--beige); color: var(--navy); font: inherit; font-size: .8rem; font-weight: 600; border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+.p-auth .btn { width: 100%; justify-content: center; }
+.p-msg { display: none; padding: 12px 14px; border-radius: 12px; font-size: .92rem; font-weight: 500; }
+.p-msg.show { display: block; }
+.p-msg.err { background: #fdecea; color: #8a1c12; }
+.p-msg.ok { background: rgba(var(--green-rgb), .12); color: var(--green); }
+.p-note { margin-top: 18px; padding: 14px 16px; border-radius: 14px; background: var(--beige); font-size: .9rem; color: var(--navy); }
+.p-sent { text-align: center; }
+.p-sent .ic { width: 64px; height: 64px; margin: 0 auto 14px; border-radius: 50%; display: grid; place-items: center; background: rgba(var(--green-rgb), .12); color: var(--green); }
+.p-loading { text-align: center; padding: 60px 0; color: var(--muted); }
+.p-spin { width: 34px; height: 34px; margin: 0 auto 12px; border-radius: 50%; border: 3px solid rgba(var(--navy-rgb), .15); border-top-color: var(--green); animation: pspin 0.9s linear infinite; }
+@keyframes pspin { to { transform: rotate(360deg); } }
+.p-bar { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.p-who b { display: block; font-size: 1.05rem; color: var(--navy); }
+.p-who span { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--green); }
+.p-tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--white); box-shadow: inset 0 0 0 1px rgba(var(--navy-rgb), .1); }
+.p-tab { border: 0; background: none; font: inherit; font-weight: 600; font-size: .92rem; color: var(--navy); padding: 10px 18px; border-radius: 999px; cursor: pointer; }
+.p-tab[aria-selected="true"] { background: var(--navy); color: var(--white); }
+.p-out { font-weight: 600; }
+.p-card { background: var(--white); border-radius: 20px; padding: clamp(20px, 3vw, 28px); margin-bottom: 16px; box-shadow: 0 20px 50px -40px rgba(var(--navy-deep-rgb), .5); }
+.p-card h3 { grid-column: 1 / -1; margin: 0; font-size: 1.15rem; color: var(--navy); }
+.p-hint { grid-column: 1 / -1; margin: 4px 0 14px; font-size: .86rem; color: var(--muted); font-weight: 400; }
+.p-form .p-hint { margin: -8px 0 0; }
+.p-file .p-hint { margin: 0; }
+.p-form .wide, .p-save { grid-column: 1 / -1; }
+.p-save { display: flex; justify-content: flex-end; align-items: center; gap: 16px; }
+.p-head { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; position: relative; }
+.p-head h2 { margin: 0; font-size: clamp(1.4rem, 3vw, 1.8rem); color: var(--navy); }
+.p-head p { margin: 4px 0 0; color: var(--muted); }
+.p-head-txt { flex: 1 1 260px; }
+.p-head-actions { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-top: 14px; }
+.p-photo { width: 104px; height: 104px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: var(--navy); color: var(--sand); font-family: var(--font-display); font-size: 2rem; flex: none; box-shadow: 0 0 0 4px var(--white), 0 0 0 6px rgba(var(--green-rgb), .35); }
+.p-photo img { width: 100%; height: 100%; object-fit: cover; }
+.p-upload { cursor: pointer; }
+.p-file { display: grid; gap: 8px; padding: 14px; border-radius: 14px; border: 1.5px dashed rgba(var(--navy-rgb), .2); }
+.p-file-label { font-size: .88rem; font-weight: 600; color: var(--navy); }
+.p-file-label em { font-weight: 400; color: var(--muted); }
+.p-file-row { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+.p-file-name { color: var(--muted); font-size: .92rem; margin-right: auto; }
+.p-family { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 8px; }
+.p-family > li { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 12px; border-radius: 14px; background: var(--beige); }
+.p-family > li > div { flex: 1 1 180px; }
+.p-family b { display: block; color: var(--navy); }
+.p-family small { color: var(--muted); }
+.p-family > li .p-fam-form { flex: 1 1 100%; }
+.p-row-actions { display: flex; gap: 14px; }
+.p-empty { color: var(--muted); list-style: none; }
+.p-add summary { list-style: none; display: inline-flex; cursor: pointer; }
+.p-add summary::-webkit-details-marker { display: none; }
+.p-add[open] summary { margin-bottom: 16px; }
+.p-av { width: 44px; height: 44px; border-radius: 50%; flex: none; display: grid; place-items: center; background: var(--navy); color: var(--sand); font-weight: 600; font-size: .9rem; object-fit: cover; }
+.p-av.sm { width: 36px; height: 36px; font-size: .78rem; }
+.p-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+.p-stat { background: var(--navy); color: var(--white); border-radius: 18px; padding: 18px 20px; }
+.p-stat b { display: block; font-family: var(--font-display); font-size: 2rem; font-weight: 500; color: var(--sand); }
+.p-stat span { font-size: .82rem; color: var(--on-navy-muted); }
+.p-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+.p-tools input[type=search] { flex: 1 1 240px; }
+.p-tools select { flex: 0 1 220px; }
+.p-count { font-size: .85rem; color: var(--muted); margin: 0 0 10px; }
+.p-mlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.p-mlist button { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: grid; grid-template-columns: 44px minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 10px 14px; border-radius: 14px; background: var(--white); }
+.p-mlist button:hover, .p-mlist button:focus-visible { box-shadow: inset 0 0 0 2px var(--green); }
+.p-m-main { min-width: 0; }
+.p-m-main b { display: block; color: var(--navy); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.p-m-main small, .p-m-col { color: var(--muted); font-size: .86rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.p-pill { font-size: .7rem; font-weight: 700; letter-spacing: .04em; padding: 4px 10px; border-radius: 999px; background: var(--beige); color: var(--muted); white-space: nowrap; }
+.p-pill.on { background: rgba(var(--green-rgb), .14); color: var(--green); }
+.p-close { position: absolute; top: 16px; right: 16px; border: 0; background: var(--beige); color: var(--navy); font: inherit; font-weight: 600; font-size: .88rem; padding: 8px 14px; border-radius: 999px; cursor: pointer; }
+.p-danger { border: 1.5px solid #f4c7c3; }
+.p-btn-danger { background: #b42318; color: #fff; border-color: #b42318; }
+.p-staff-add .p-form { margin-top: 4px; }
+.p-toast { position: fixed; left: 50%; bottom: 96px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; z-index: 90; max-width: min(92vw, 520px); padding: 12px 18px; border-radius: 14px; font-weight: 600; font-size: .92rem; transition: opacity .25s, transform .25s; box-shadow: 0 16px 40px -16px rgba(0,0,0,.4); }
+.p-toast.show { opacity: 1; transform: translate(-50%, 0); }
+.p-toast.ok { background: var(--green); color: #fff; }
+.p-toast.info { background: var(--navy); color: #fff; }
+.p-toast.err { background: #b42318; color: #fff; }
+.p-privacy { display: flex; gap: 10px; align-items: flex-start; margin-top: 18px; font-size: .86rem; color: var(--muted); }
+@media (max-width: 860px) {
+  .p-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .p-mlist button { grid-template-columns: 44px minmax(0, 1fr) auto; }
+  .p-m-col { display: none; }
+}
+@media (max-width: 560px) {
+  .p-form { grid-template-columns: 1fr; }
+  .p-close { position: static; order: -1; }
+  .p-save .btn { width: 100%; justify-content: center; }
+}
+</style>
+</head>
+<body class="sub page-login">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head" id="site-head">
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Grace Ministries International, home">
+      <img class="logo" src="assets/gmi-logo.png" alt="Grace Ministries International" width="640" height="216">
+    </a>
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <div class="nav-drop">
+        <button class="nav-drop-btn" type="button" aria-expanded="false" aria-controls="about-menu">About <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="nav-menu" id="about-menu">
+          <a href="index.html#about"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg></span><b>About GMI</b><small>Who we are</small></a>
+          <a href="pastors.html"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2a5 5 0 0 1 5.5 5.8"/></svg></span><b>Pastors &amp; leaders</b><small>Everyone who serves at GMI</small></a>
+          <a href="beliefs.html"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 8h10"/></svg></span><b>What we believe</b><small>Our statement of faith</small></a>
+          <a href="locations.html"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><b>Locations</b><small>Kuwait City, Fahaheel, Bethel</small></a>
+          <a href="testimonies.html"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><b>Testimonies</b><small>Stories of God at work</small></a>
+          <a href="achievements.html"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg></span><b>Projects &amp; achievements</b><small>Church projects and milestones</small></a>
+        </div>
+      </div>
+      <a href="visit.html">I&rsquo;m new</a>
+      <div class="nav-drop is-current">
+        <button class="nav-drop-btn" type="button" aria-expanded="false" aria-controls="connect-menu">Connect <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="nav-menu" id="connect-menu">
+          <a href="visit.html"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span><b>I’m new</b><small>Plan your first visit</small></a>
+          <a href="salvation.html"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16M6 15l4-4 3 3 5-6"/></svg></span><b>Road to salvation</b><small>Begin a life with Jesus</small></a>
+          <a href="ministries.html"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span><b>Ministries</b><small>Find your place</small></a>
+          <a href="counselling.html"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.3-9.4A5 5 0 0 1 12 6a5 5 0 0 1 9.3 5.6C19.5 16.4 12 21 12 21z"/></svg></span><b>Counselling</b><small>Book a session with Rev. Jeyanthy</small></a>
+          <a href="give.html"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg></span><b>Giving</b><small>Tithes and offerings</small></a>
+          <a href="worship.html"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span><b>Worship resources</b><small>For the worship team</small></a>
+          <a href="login.html" aria-current="page"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2"/></svg></span><b>Member login</b><small>Members area: your details</small></a>
+        </div>
+      </div>
+      <div class="nav-drop">
+        <button class="nav-drop-btn" type="button" aria-expanded="false" aria-controls="media-menu">Media <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="nav-menu" id="media-menu">
+          <a href="gallery.html"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></span><b>Photo gallery</b><small>Moments from church life</small></a>
+          <a href="videos.html"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg></span><b>Videos & sermons</b><small>Messages and worship</small></a>
+          <a href="podcast.html"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg></span><b>Podcast</b><small>Reach The Destiny</small></a>
+          <a href="word.html"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg></span><b>Hear the Word</b><small>Posters and audio</small></a>
+          <a href="magazines.html"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></span><b>Magazines & newsletters</b><small>Read past issues</small></a>
+          <a href="news.html"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg></span><b>News & events</b><small>What’s coming up</small></a>
+        </div>
+      </div>
+      <a class="nav-cta" href="index.html#prayer">Prayer</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <div>
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Connect</span><span aria-hidden="true">/</span><span aria-current="page">Members area</span></nav>
+        <p class="eyebrow">Members</p>
+        <h1 id="page-title">Members area</h1>
+        <p class="lede">Keep your details, family and baptism record up to date, and let the church know how to reach you.</p>
+      </div>
+      <div class="hero-side">
+        <span class="soon" style="background:rgba(var(--white-rgb),.1);color:var(--mint-soft)">Members only</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--beige)" aria-label="Members area">
+    <div class="wrap portal" id="portal" data-state="loading">
+
+      <div data-view="loading" class="p-loading"><div class="p-spin"></div>Opening the members area…</div>
+
+      <div data-view="signin" class="p-auth" hidden>
+        <h2>Member sign in</h2>
+        <p>Use the email address you gave the church.</p>
+        <form id="f-signin" novalidate>
+          <div class="p-msg" role="alert"></div>
+          <label>Email<input name="email" type="email" required autocomplete="email" inputmode="email"></label>
+          <label>Password<span class="pw"><input name="password" type="password" required autocomplete="current-password"><button type="button" class="pw-toggle" aria-pressed="false">Show</button></span></label>
+          <button class="btn btn-sand" type="submit">Sign in</button>
+        </form>
+        <div class="alt">
+          <span>First time here? <a href="#" data-go="signup">Create your password</a></span>
+          <span><a href="#" data-go="forgot">Forgot your password?</a></span>
+        </div>
+        <p class="p-privacy"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Only you can see your own details. Pastors and church admins can see member records to care for the church.</span></p>
+      </div>
+
+      <div data-view="signup" class="p-auth" hidden>
+        <h2>Create your password</h2>
+        <p>For church members whose email is in the church records. We&rsquo;ll email you a link to confirm it&rsquo;s you.</p>
+        <form id="f-signup" novalidate>
+          <div class="p-msg" role="alert"></div>
+          <label>Email the church has for you<input name="email" type="email" required autocomplete="email" inputmode="email"></label>
+          <label>Choose a password (at least 8 characters)<span class="pw"><input name="password" type="password" required minlength="8" autocomplete="new-password"><button type="button" class="pw-toggle" aria-pressed="false">Show</button></span></label>
+          <label>Type the password again<span class="pw"><input name="password2" type="password" required minlength="8" autocomplete="new-password"><button type="button" class="pw-toggle" aria-pressed="false">Show</button></span></label>
+          <button class="btn btn-sand" type="submit">Create my password</button>
+        </form>
+        <div class="alt"><span>Already set up? <a href="#" data-go="signin">Sign in</a></span></div>
+        <div class="p-note">Not sure which email the church has, or not in the records yet? <a href="https://wa.me/96555638119" target="_blank" rel="noopener" style="color:var(--green);font-weight:600">Message the church office on WhatsApp</a>.</div>
+      </div>
+
+      <div data-view="forgot" class="p-auth" hidden>
+        <h2>Forgot your password?</h2>
+        <p>Enter your email and we&rsquo;ll send you a link to set a new one.</p>
+        <form id="f-forgot" novalidate>
+          <div class="p-msg" role="alert"></div>
+          <label>Email<input name="email" type="email" required autocomplete="email" inputmode="email"></label>
+          <button class="btn btn-sand" type="submit">Send me a link</button>
+        </form>
+        <div class="alt"><span><a href="#" data-go="signin">Back to sign in</a></span></div>
+      </div>
+
+      <div data-view="sent" class="p-auth p-sent" hidden>
+        <div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
+        <h2>Check your email</h2>
+        <p>We sent an email to <b id="sent-to"></b>. Open it and tap the link to <span id="sent-what"></span></p>
+        <p style="font-size:.88rem">Can&rsquo;t find it? Look in your Spam or Junk folder. The link works once.</p>
+        <div class="alt"><span><a href="#" data-go="signin">Back to sign in</a></span></div>
+      </div>
+
+      <div data-view="newpass" class="p-auth" hidden>
+        <h2>Set a new password</h2>
+        <p>Choose a new password for your members account.</p>
+        <form id="f-newpass" novalidate>
+          <div class="p-msg" role="alert"></div>
+          <label>New password (at least 8 characters)<span class="pw"><input name="password" type="password" required minlength="8" autocomplete="new-password"><button type="button" class="pw-toggle" aria-pressed="false">Show</button></span></label>
+          <label>Type it again<span class="pw"><input name="password2" type="password" required minlength="8" autocomplete="new-password"><button type="button" class="pw-toggle" aria-pressed="false">Show</button></span></label>
+          <button class="btn btn-sand" type="submit">Save my new password</button>
+        </form>
+      </div>
+
+      <div data-view="app" hidden>
+        <div class="p-bar">
+          <div class="p-who"><span id="who-role">Member</span><b id="who-name"></b></div>
+          <div class="p-tabs" role="tablist" aria-label="Members area">
+            <button class="p-tab" role="tab" data-tab="me" aria-selected="true">My profile</button>
+            <button class="p-tab" role="tab" data-tab="staff" id="tab-staff" aria-selected="false" hidden>Members dashboard</button>
+          </div>
+          <button type="button" class="btn btn-line-dark p-out" data-signout>Sign out</button>
+        </div>
+
+        <div id="me-panel"></div>
+
+        <div id="staff-panel" hidden>
+          <div id="st-browse">
+            <div class="p-stats">
+              <div class="p-stat"><b id="st-total">0</b><span>Members</span></div>
+              <div class="p-stat"><b id="st-active">0</b><span>Signed up</span></div>
+              <div class="p-stat"><b id="st-baptised">0</b><span>Baptised</span></div>
+              <div class="p-stat"><b id="st-family">0</b><span>Family members listed</span></div>
+            </div>
+            <div class="p-card">
+              <div class="p-tools">
+                <input type="search" id="st-search" placeholder="Search by name, email, phone or church" aria-label="Search members">
+                <select id="st-loc" aria-label="Filter by location"><option value="">All locations</option><option>Bethel</option><option>Fahaheel</option><option>NECK, Kuwait City</option></select>
+                <button type="button" class="btn btn-line-dark" id="st-export">Download list (CSV)</button>
+              </div>
+              <details class="p-add p-staff-add"><summary class="btn btn-sand">Add a member</summary>
+                <form id="f-add" class="p-form">
+                  <p class="p-hint" style="margin:0">Add their email so they can create a password and sign in. They can fill in the rest themselves.</p>
+                  <label>Full name<input name="full_name" required></label>
+                  <label>Email<input name="email" type="email" required></label>
+                  <label>Location<select name="home_location"><option value="">Choose</option><option>Bethel</option><option>Fahaheel</option><option>NECK, Kuwait City</option></select></label>
+                  <label>WhatsApp (optional)<input name="whatsapp" type="tel" inputmode="tel"></label>
+                  <div class="p-save"><button class="btn btn-sand" type="submit">Add member</button></div>
+                </form>
+              </details>
+            </div>
+            <p class="p-count" id="st-count"></p>
+            <div id="staff-list"></div>
+          </div>
+          <div id="st-detail" hidden></div>
+        </div>
+      </div>
+    </div>
+    <div id="portal-toast" class="p-toast" role="status" aria-live="polite"></div>
+  </section>
+<script src="assets/vendor/supabase.js"></script>
+<script src="assets/members.js"></script>
+
+  <section class="section media-more" aria-labelledby="more-title">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow">Get connected</p><h2 id="more-title">Keep exploring</h2></div>
+      <div class="more-grid">
+        <a class="more-card spot-card" href="visit.html" data-reveal><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span><b>I’m new</b><small>Plan your first visit</small></a>
+        <a class="more-card spot-card" href="salvation.html" data-reveal><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16M6 15l4-4 3 3 5-6"/></svg></span><b>Road to salvation</b><small>Begin a life with Jesus</small></a>
+        <a class="more-card spot-card" href="ministries.html" data-reveal><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span><b>Ministries</b><small>Find your place</small></a>
+        <a class="more-card spot-card" href="counselling.html" data-reveal><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.3-9.4A5 5 0 0 1 12 6a5 5 0 0 1 9.3 5.6C19.5 16.4 12 21 12 21z"/></svg></span><b>Counselling</b><small>Book a session with Rev. Jeyanthy</small></a>
+        <a class="more-card spot-card" href="give.html" data-reveal><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg></span><b>Giving</b><small>Tithes and offerings</small></a>
+        <a class="more-card spot-card" href="worship.html" data-reveal><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span><b>Worship resources</b><small>For the worship team</small></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot" id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html" aria-label="Grace Ministries International, home">
+          <img class="logo" src="assets/gmi-logo.png" alt="Grace Ministries International" width="640" height="216">
+        </a>
+        <p>A church family in Kuwait worshipping in Tamil, Sinhala and English.</p>
+        <div class="socials">
+          <a href="https://www.facebook.com/gmichurchkuwait/" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8V6.2c0-.8.2-1.2 1.4-1.2H17V2h-2.6C11.3 2 10 3.5 10 6v2H8v3h2v11h4V11h2.6l.4-3h-3Z"/></svg></a>
+          <a href="https://www.instagram.com/rtdkuwait/" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
+          <a href="https://www.youtube.com/channel/UCj0CvHyhEA3Mh9GHxU7CbJQ" aria-label="YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15.1V8.9l5.8 3.1-5.8 3.1Z"/></svg></a>
+        </div>
+        <ul class="foot-contact" style="margin-top:18px">
+          <li><b>Call</b><a href="tel:+96555638119" class="num">+965 5563 8119</a></li>
+          <li><b>Email</b><a href="mailto:Admin@gmi-church.org">Admin@gmi-church.org</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>About</h4>
+        <ul>
+          <li><a href="index.html#about">About GMI</a></li>
+          <li><a href="pastors.html">Pastors &amp; leaders</a></li>
+          <li><a href="beliefs.html">What we believe</a></li>
+          <li><a href="locations.html">Locations</a></li>
+          <li><a href="testimonies.html">Testimonies</a></li>
+          <li><a href="achievements.html">Projects &amp; achievements</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="visit.html">I’m new</a></li>
+          <li><a href="salvation.html">Road to salvation</a></li>
+          <li><a href="ministries.html">Ministries</a></li>
+          <li><a href="counselling.html">Counselling</a></li>
+          <li><a href="give.html">Giving</a></li>
+          <li><a href="worship.html">Worship resources</a></li>
+          <li><a href="login.html">Member login</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Media</h4>
+        <ul>
+          <li><a href="gallery.html">Photo gallery</a></li>
+          <li><a href="videos.html">Videos & sermons</a></li>
+          <li><a href="podcast.html">Podcast</a></li>
+          <li><a href="word.html">Hear the Word</a></li>
+          <li><a href="magazines.html">Magazines & newsletters</a></li>
+          <li><a href="news.html">News & events</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-promise">Our promise for 2026 &middot; <b>Jeremiah 1:18</b> &middot; &ldquo;I have made thee this day a defenced city, and an iron pillar&hellip;&rdquo;</p>
+    <div class="foot-base">
+      <span>&copy; <span id="yr">2026</span> Grace Ministries International. All rights reserved. &middot; <a href="privacy.html">Privacy</a></span>
+      <span class="langs"><span class="ta" lang="ta">தமிழ்</span> &middot; <span class="si" lang="si">සිංහල</span> &middot; English</span>
+    </div>
+  </div>
+</footer>
+<script>
+
+</script>
+<script src="assets/bottom-nav.js"></script>
+<script src="assets/chatbot.js"></script>
+</body>
+</html>

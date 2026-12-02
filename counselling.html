@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Counselling · Grace Ministries International</title>
+<meta name="description" content="Book a confidential pastoral counselling session with Rev. Jeyanthy M. Nesan at Grace Ministries International, Kuwait.">
+<meta property="og:title" content="Counselling · GMI Church Kuwait">
+<meta property="og:description" content="Book a confidential pastoral counselling session with Rev. Jeyanthy M. Nesan at Grace Ministries International, Kuwait.">
+<meta name="theme-color" content="#0b1830">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+Sinhala:wght@500&family=Noto+Sans+Tamil:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
+<style>
+.c-intro { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+.c-photo { position: relative; }
+.c-photo img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 20%; border-radius: 22px; box-shadow: 0 30px 60px -28px rgba(var(--navy-deep-rgb), .55); }
+.c-badge { position: absolute; left: 18px; bottom: 18px; right: 18px; padding: 14px 16px; border-radius: 14px; background: rgba(var(--navy-deep-rgb), .78); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: var(--white); }
+.c-badge b { display: block; font-family: var(--font-display); font-weight: 500; font-size: 1.2rem; }
+.c-badge span { font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--sand); }
+.c-quote { margin: 20px 0 0; padding: 18px 20px; border-left: 3px solid var(--green); border-radius: 0 14px 14px 0; background: var(--white); font-family: var(--font-display); font-size: 1.15rem; color: var(--navy); }
+.c-quote cite { display: block; margin-top: 6px; font-family: var(--font-body); font-style: normal; font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--green); }
+.topics { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
+.topic { position: relative; overflow: hidden; display: flex; gap: 12px; align-items: center; padding: 16px 18px; border-radius: 14px; background: var(--beige); font-weight: 600; color: var(--navy); }
+.topic > * { position: relative; z-index: 2; }
+.topic .mi { width: 36px; height: 36px; flex: none; border-radius: 10px; display: grid; place-items: center; background: var(--sage); color: var(--green-deep); }
+.promise { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+.promise div { padding: 20px; border-radius: 16px; background: var(--white); }
+.promise b { display: flex; gap: 8px; align-items: center; color: var(--navy); }
+.promise b svg { color: var(--green); }
+.promise p { color: var(--muted); font-size: .92rem; margin-top: 6px; }
+.book { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(24px, 4vw, 48px); align-items: start; padding: clamp(22px, 4vw, 44px); border-radius: 24px; background: var(--navy); color: var(--on-navy); }
+.book h2 { color: var(--white); }
+.book .lede { color: var(--on-navy-muted); margin-top: 10px; }
+.book-steps { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 12px; counter-reset: b; }
+.book-steps li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; counter-increment: b; color: var(--on-navy-muted); font-size: .93rem; }
+.book-steps li::before { content: counter(b); width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgba(var(--sand-rgb), .16); color: var(--sand); font-weight: 700; }
+.book-steps b { color: var(--white); display: block; }
+.book form { max-width: none; justify-self: stretch; }
+.book select, .book input[type=date] { font: 400 .95rem/1.4 var(--font-body); color: var(--ink); background: var(--beige); border: 1.5px solid transparent; border-radius: 10px; padding: 9px 12px; width: 100%; min-height: 42px; }
+.book select:focus, .book input[type=date]:focus { outline: none; border-color: var(--green); background: var(--white); }
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: var(--beige); padding: 4px; border-radius: 10px; }
+.seg input { position: absolute; opacity: 0; pointer-events: none; }
+.seg label { display: block; text-align: center; padding: 8px 4px; border-radius: 7px; cursor: pointer; font-size: .85rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--muted); }
+.seg input:checked + label { background: var(--white); color: var(--navy); box-shadow: 0 1px 3px rgba(var(--navy-deep-rgb), .15); }
+.seg input:focus-visible + label { outline: 3px solid var(--sand); outline-offset: 1px; }
+.fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 5px; }
+.fieldset legend { padding: 0; margin-bottom: 5px; font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.btn-wa { background: var(--green); color: var(--white); gap: 10px; }
+.btn-wa:hover { background: var(--green-deep); color: var(--white); }
+.done { display: none; gap: 12px; padding: 18px; border-radius: 14px; background: var(--sage); color: var(--green-deep); }
+.done.show { display: grid; }
+.done b { color: var(--ink); }
+.done pre { margin: 0; white-space: pre-wrap; font: 400 .85rem/1.5 var(--font-body); color: var(--ink); background: var(--white); padding: 12px 14px; border-radius: 10px; max-height: 200px; overflow: auto; }
+.urgent { display: flex; gap: 14px; align-items: flex-start; margin-top: 28px; padding: 18px 20px; border-radius: 16px; background: var(--white); border-left: 4px solid var(--error); }
+.urgent b { color: var(--ink); }
+.urgent p { color: var(--muted); font-size: .93rem; margin-top: 2px; }
+.urgent svg { flex: none; color: var(--error); margin-top: 2px; }
+.book .eyebrow { color: var(--mint-soft); }
+.book form > label:not(.check), .book form .row2 > label { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 6px; }
+.book form label > input, .book form label > select, .book form label > textarea { flex-basis: 100%; }
+.book form label .opt { font-size: .7rem; text-transform: lowercase; letter-spacing: 0; }
+@media (max-width: 900px) { .c-intro, .book { grid-template-columns: 1fr; } .promise { grid-template-columns: 1fr; } .c-photo img { aspect-ratio: 4 / 4; } }
+</style>
+</head>
+<body class="sub page-counselling">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head" id="site-head">
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Grace Ministries International, home">
+      <img class="logo" src="assets/gmi-logo.png" alt="Grace Ministries International" width="640" height="216">
+    </a>
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <div class="nav-drop">
+        <button class="nav-drop-btn" type="button" aria-expanded="false" aria-controls="about-menu">About <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="nav-menu" id="about-menu">
+          <a href="index.html#about"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg></span><b>About GMI</b><small>Who we are</small></a>
+          <a href="pastors.html"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2a5 5 0 0 1 5.5 5.8"/></svg></span><b>Pastors &amp; leaders</b><small>Everyone who serves at GMI</small></a>
+          <a href="beliefs.html"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 8h10"/></svg></span><b>What we believe</b><small>Our statement of faith</small></a>
+          <a href="locations.html"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><b>Locations</b><small>Kuwait City, Fahaheel, Bethel</small></a>
+          <a href="testimonies.html"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><b>Testimonies</b><small>Stories of God at work</small></a>
+          <a href="achievements.html"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg></span><b>Projects &amp; achievements</b><small>Church projects and milestones</small></a>
+        </div>
+      </div>
+      <a href="visit.html">I&rsquo;m new</a>
+      <div class="nav-drop is-current">
+        <button class="nav-drop-btn" type="button" aria-expanded="false" aria-controls="connect-menu">Connect <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="nav-menu" id="connect-menu">
+          <a href="visit.html"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span><b>I’m new</b><small>Plan your first visit</small></a>
+          <a href="salvation.html"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16M6 15l4-4 3 3 5-6"/></svg></span><b>Road to salvation</b><small>Begin a life with Jesus</small></a>
+          <a href="ministries.html"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span><b>Ministries</b><small>Find your place</small></a>
+          <a href="counselling.html" aria-current="page"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.3-9.4A5 5 0 0 1 12 6a5 5 0 0 1 9.3 5.6C19.5 16.4 12 21 12 21z"/></svg></span><b>Counselling</b><small>Book a session with Rev. Jeyanthy</small></a>
+          <a href="give.html"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg></span><b>Giving</b><small>Tithes and offerings</small></a>
+          <a href="worship.html"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span><b>Worship resources</b><small>For the worship team</small></a>
+          <a href="login.html"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2"/></svg></span><b>Member login</b><small>Members area: your details</small></a>
+        </div>
+      </div>
+      <div class="nav-drop">
+        <button class="nav-drop-btn" type="button" aria-expanded="false" aria-controls="media-menu">Media <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="nav-menu" id="media-menu">
+          <a href="gallery.html"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></span><b>Photo gallery</b><small>Moments from church life</small></a>
+          <a href="videos.html"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg></span><b>Videos & sermons</b><small>Messages and worship</small></a>
+          <a href="podcast.html"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg></span><b>Podcast</b><small>Reach The Destiny</small></a>
+          <a href="word.html"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg></span><b>Hear the Word</b><small>Posters and audio</small></a>
+          <a href="magazines.html"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></span><b>Magazines & newsletters</b><small>Read past issues</small></a>
+          <a href="news.html"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg></span><b>News & events</b><small>What’s coming up</small></a>
+        </div>
+      </div>
+      <a class="nav-cta" href="index.html#prayer">Prayer</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <div>
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Connect</span><span aria-hidden="true">/</span><span aria-current="page">Counselling</span></nav>
+        <p class="eyebrow">Care &amp; counselling</p>
+        <h1 id="page-title">Talk to someone</h1>
+        <p class="lede">Confidential pastoral counselling with Rev. Jeyanthy M. Nesan, for individuals, couples and families.</p>
+      </div>
+      <div class="hero-side">
+        <div class="hero-stat" style="min-width:min(100%,320px)"><span>Counsellor</span><b>Rev. Jeyanthy M. Nesan</b><small style="color:var(--on-navy-muted)">English &middot; Tamil &middot; Sinhala</small></div>
+        <a class="btn btn-sand" href="#book">Book a session</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="meet-title">
+    <div class="wrap c-intro">
+      <div class="c-photo" data-reveal>
+        <img src="assets/leaders/jayanthi-nesan.jpg" alt="Rev. Jeyanthy M. Nesan" width="560" height="700">
+        <div class="c-badge"><b>Rev. Jeyanthy M. Nesan</b><span>Pastor &middot; Pastoral counselling</span></div>
+      </div>
+      <div>
+        <div class="head"><p class="eyebrow">Pastoral counselling</p><h2 id="meet-title">You don&rsquo;t have to carry it alone</h2></div>
+        <div class="prose" data-reveal>
+          <p>Life in Kuwait can be hard: being far from family, pressure at work, struggles at home, or questions about faith. Whatever you&rsquo;re facing, you&rsquo;re welcome to talk with Rev. Jeyanthy M. Nesan in a safe, caring and confidential setting, with prayer and guidance from God&rsquo;s Word.</p>
+          <p>You can book a session for yourself, as a couple or with a family member, in English, Tamil or Sinhala.</p>
+        </div>
+        <blockquote class="c-quote" data-reveal>&ldquo;Come unto me, all ye that labour and are heavy laden, and I will give you rest.&rdquo;<cite>Matthew 11:28 &middot; KJV</cite></blockquote>
+        <p style="margin-top:22px"><a class="btn btn-green" href="#book">Book a session</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt-bg" aria-labelledby="topics-title">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow">How we can help</p><h2 id="topics-title">Some of the things people talk to us about</h2><p class="lede">There&rsquo;s nothing too big or too small to bring.</p></div>
+      <div class="topics">
+        <div class="topic spot-card" data-reveal><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2a5 5 0 0 1 5.5 5.8"/></svg></span><span>Marriage &amp; relationships</span></div>
+        <div class="topic spot-card" data-reveal><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span><span>Family &amp; parenting</span></div>
+        <div class="topic spot-card" data-reveal><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span>Grief &amp; loss</span></div>
+        <div class="topic spot-card" data-reveal><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg></span><span>Stress &amp; anxiety</span></div>
+        <div class="topic spot-card" data-reveal><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span>Life away from home</span></div>
+        <div class="topic spot-card" data-reveal><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16M6 15l4-4 3 3 5-6"/></svg></span><span>Work &amp; life decisions</span></div>
+        <div class="topic spot-card" data-reveal><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 8h10"/></svg></span><span>Faith &amp; spiritual questions</span></div>
+        <div class="topic spot-card" data-reveal><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span><span>Pre-marriage guidance</span></div>
+      </div>
+      <div class="promise">
+        <div data-reveal><b><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Confidential</b><p>What you share stays between you and the pastor.</p></div>
+        <div data-reveal style="--d:1"><b><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.3-9.4A5 5 0 0 1 12 6a5 5 0 0 1 9.3 5.6C19.5 16.4 12 21 12 21z"/></svg>Free of charge</b><p>Pastoral counselling is part of how our church cares for people.</p></div>
+        <div data-reveal style="--d:2"><b><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Your language</b><p>Talk in English, Tamil or Sinhala, in person or by phone.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="book" aria-labelledby="book-title">
+    <div class="wrap">
+      <div class="book">
+        <div>
+          <p class="eyebrow">Book a session</p>
+          <h2 id="book-title">Request a counselling session</h2>
+          <p class="lede">Fill in the form and send it to us on WhatsApp. We&rsquo;ll reply to confirm a time.</p>
+          <ol class="book-steps">
+            <li><span><b>Fill in the form</b>Only your name and phone number are needed.</span></li>
+            <li><span><b>Send it on WhatsApp</b>Your request opens in WhatsApp, ready to send. Nothing is stored on this website.</span></li>
+            <li><span><b>We&rsquo;ll confirm a time</b>The church will reply to arrange your session with Rev. Jeyanthy.</span></li>
+          </ol>
+        </div>
+        <form id="c-form" novalidate>
+          <div class="row2">
+            <label for="c-name">Your name<input type="text" id="c-name" name="name" autocomplete="name" required></label>
+            <label for="c-phone">Phone / WhatsApp<input type="tel" id="c-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="+965" required></label>
+          </div>
+          <fieldset class="fieldset">
+            <legend>Session for</legend>
+            <div class="seg">
+              <input type="radio" id="c-w1" name="who" value="Myself" checked><label for="c-w1">Myself</label>
+              <input type="radio" id="c-w2" name="who" value="Couple"><label for="c-w2">Couple</label>
+              <input type="radio" id="c-w3" name="who" value="Family"><label for="c-w3">Family</label>
+            </div>
+          </fieldset>
+          <div class="row2">
+            <label for="c-how">How to meet<select id="c-how" name="how"><option>In person at NECK</option><option>Phone call</option><option>Video call</option></select></label>
+            <label for="c-lang">Language<select id="c-lang" name="lang"><option>English</option><option>தமிழ் (Tamil)</option><option>සිංහල (Sinhala)</option></select></label>
+          </div>
+          <div class="row2">
+            <label for="c-date">Preferred date <span class="opt">optional</span><input type="date" id="c-date" name="date"></label>
+            <label for="c-time">Preferred time<select id="c-time" name="time"><option>Any time</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select></label>
+          </div>
+          <label for="c-topic">What would you like to talk about? <span class="opt">optional</span>
+            <select id="c-topic" name="topic"><option value="">Prefer to share in person</option><option>Marriage &amp; relationships</option><option>Family &amp; parenting</option><option>Grief &amp; loss</option><option>Stress &amp; anxiety</option><option>Life away from home</option><option>Work &amp; life decisions</option><option>Faith &amp; spiritual questions</option><option>Pre-marriage guidance</option><option>Something else</option></select>
+          </label>
+          <label for="c-note">Anything else we should know? <span class="opt">optional</span><textarea id="c-note" name="note" rows="3" placeholder="Keep it short; you can share more in the session."></textarea></label>
+          <div class="form-foot"><p class="form-msg" id="c-msg" role="status" aria-live="polite"></p><button class="btn btn-wa" type="submit"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>Continue to WhatsApp</button></div>
+          <div class="done" id="c-done" role="status" aria-live="polite">
+            <b>Your request is ready to send</b>
+            <pre id="c-preview"></pre>
+            <a class="btn btn-wa" id="c-wa" href="#" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>Send on WhatsApp</a>
+            <small>If WhatsApp doesn&rsquo;t open, message <b>+965 5563 8119</b> or call us.</small>
+          </div>
+        </form>
+      </div>
+      <div class="urgent" data-reveal>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></svg>
+        <div><b>Need help right now?</b><p>If you or someone else is in immediate danger, call Kuwait emergency services on <a href="tel:112"><b>112</b></a>. Pastoral counselling is not an emergency service.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section media-more" aria-labelledby="more-title">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow">Get connected</p><h2 id="more-title">Keep exploring</h2></div>
+      <div class="more-grid">
+        <a class="more-card spot-card" href="visit.html" data-reveal><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span><b>I’m new</b><small>Plan your first visit</small></a>
+        <a class="more-card spot-card" href="salvation.html" data-reveal><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16M6 15l4-4 3 3 5-6"/></svg></span><b>Road to salvation</b><small>Begin a life with Jesus</small></a>
+        <a class="more-card spot-card" href="ministries.html" data-reveal><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span><b>Ministries</b><small>Find your place</small></a>
+        <a class="more-card spot-card" href="give.html" data-reveal><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg></span><b>Giving</b><small>Tithes and offerings</small></a>
+        <a class="more-card spot-card" href="worship.html" data-reveal><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span><b>Worship resources</b><small>For the worship team</small></a>
+        <a class="more-card spot-card" href="login.html" data-reveal><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2"/></svg></span><b>Member login</b><small>Members area: your details</small></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot" id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html" aria-label="Grace Ministries International, home">
+          <img class="logo" src="assets/gmi-logo.png" alt="Grace Ministries International" width="640" height="216">
+        </a>
+        <p>A church family in Kuwait worshipping in Tamil, Sinhala and English.</p>
+        <div class="socials">
+          <a href="https://www.facebook.com/gmichurchkuwait/" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8V6.2c0-.8.2-1.2 1.4-1.2H17V2h-2.6C11.3 2 10 3.5 10 6v2H8v3h2v11h4V11h2.6l.4-3h-3Z"/></svg></a>
+          <a href="https://www.instagram.com/rtdkuwait/" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
+          <a href="https://www.youtube.com/channel/UCj0CvHyhEA3Mh9GHxU7CbJQ" aria-label="YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15.1V8.9l5.8 3.1-5.8 3.1Z"/></svg></a>
+        </div>
+        <ul class="foot-contact" style="margin-top:18px">
+          <li><b>Call</b><a href="tel:+96555638119" class="num">+965 5563 8119</a></li>
+          <li><b>Email</b><a href="mailto:Admin@gmi-church.org">Admin@gmi-church.org</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>About</h4>
+        <ul>
+          <li><a href="index.html#about">About GMI</a></li>
+          <li><a href="pastors.html">Pastors &amp; leaders</a></li>
+          <li><a href="beliefs.html">What we believe</a></li>
+          <li><a href="locations.html">Locations</a></li>
+          <li><a href="testimonies.html">Testimonies</a></li>
+          <li><a href="achievements.html">Projects &amp; achievements</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="visit.html">I’m new</a></li>
+          <li><a href="salvation.html">Road to salvation</a></li>
+          <li><a href="ministries.html">Ministries</a></li>
+          <li><a href="counselling.html">Counselling</a></li>
+          <li><a href="give.html">Giving</a></li>
+          <li><a href="worship.html">Worship resources</a></li>
+          <li><a href="login.html">Member login</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Media</h4>
+        <ul>
+          <li><a href="gallery.html">Photo gallery</a></li>
+          <li><a href="videos.html">Videos & sermons</a></li>
+          <li><a href="podcast.html">Podcast</a></li>
+          <li><a href="word.html">Hear the Word</a></li>
+          <li><a href="magazines.html">Magazines & newsletters</a></li>
+          <li><a href="news.html">News & events</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-promise">Our promise for 2026 &middot; <b>Jeremiah 1:18</b> &middot; &ldquo;I have made thee this day a defenced city, and an iron pillar&hellip;&rdquo;</p>
+    <div class="foot-base">
+      <span>&copy; <span id="yr">2026</span> Grace Ministries International. All rights reserved. &middot; <a href="privacy.html">Privacy</a></span>
+      <span class="langs"><span class="ta" lang="ta">தமிழ்</span> &middot; <span class="si" lang="si">සිංහල</span> &middot; English</span>
+    </div>
+  </div>
+</footer>
+<script>
+var WA_NUMBER = '96555638119';
+document.addEventListener('DOMContentLoaded', function () {
+  var f = document.getElementById('c-form'), msg = document.getElementById('c-msg');
+  var done = document.getElementById('c-done'), prev = document.getElementById('c-preview'), link = document.getElementById('c-wa');
+  var d = document.getElementById('c-date');
+  try { d.min = new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10); } catch (e) {}
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = f.elements.name.value.trim(), phone = f.elements.phone.value.trim();
+    if (!name) { msg.className = 'form-msg err'; msg.textContent = 'Please add your name.'; f.elements.name.focus(); return; }
+    if (!phone) { msg.className = 'form-msg err'; msg.textContent = 'Please add a phone or WhatsApp number.'; f.elements.phone.focus(); return; }
+    msg.textContent = '';
+    var who = (f.querySelector('input[name="who"]:checked') || {}).value || 'Myself';
+    var date = f.elements.date.value;
+    if (date) { var p = date.split('-'); date = p[2] + '/' + p[1] + '/' + p[0]; }
+    var lines = [
+      'Counselling session request',
+      'With: Rev. Jeyanthy M. Nesan',
+      '',
+      'Name: ' + name,
+      'Phone: ' + phone,
+      'Session for: ' + who,
+      'Meeting: ' + f.elements.how.value,
+      'Language: ' + f.elements.lang.value,
+      'Preferred date: ' + (date || 'Flexible'),
+      'Preferred time: ' + f.elements.time.value
+    ];
+    if (f.elements.topic.value) lines.push('Topic: ' + f.elements.topic.value);
+    var note = f.elements.note.value.trim();
+    if (note) lines.push('Note: ' + note);
+    var text = lines.join('\n');
+    var url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text);
+    prev.textContent = text;
+    link.href = url;
+    done.classList.add('show');
+    link.focus();
+    // On the live site, open WhatsApp straight away; the button stays as a fallback.
+    try { var w = window.open(url, '_blank', 'noopener'); } catch (err) {}
+  });
+  f.addEventListener('input', function () { if (done.classList.contains('show')) done.classList.remove('show'); });
+});
+</script>
+<script src="assets/bottom-nav.js"></script>
+<script src="assets/chatbot.js"></script>
+</body>
+</html>

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magazines & newsletters · Grace Ministries International</title>
+<meta name="description" content="Read GMI magazines and newsletters.">
+<meta property="og:title" content="Magazines & newsletters · GMI Church Kuwait">
+<meta property="og:description" content="Read GMI magazines and newsletters.">
+<meta name="theme-color" content="#0b1830">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+Sinhala:wght@500&family=Noto+Sans+Tamil:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
+<style>
+.shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 28px 22px; perspective: 1200px; }
+.issue { display: grid; gap: 12px; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; font: inherit; color: var(--ink); }
+.cover { position: relative; aspect-ratio: 3 / 4.1; border-radius: 6px 14px 14px 6px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 16px; color: var(--white);
+  background: var(--navy) var(--img) center / cover no-repeat; box-shadow: 0 1px 0 rgba(var(--white-rgb), .2) inset, 10px 18px 30px -18px rgba(var(--navy-deep-rgb), .7);
+  transform-origin: left center; transition: transform .5s var(--ease-out), box-shadow .5s; }
+.cover::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(var(--navy-deep-rgb), .75) 0%, rgba(var(--navy-deep-rgb), .1) 40%, rgba(var(--navy-deep-rgb), .85) 100%); }
+.cover::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 10px; background: linear-gradient(90deg, rgba(var(--black-rgb), .35), transparent); }
+.cover.nl { background-image: none; background-color: var(--green); }
+.cover.nl::before { background: radial-gradient(70% 60% at 80% 10%, rgba(var(--mint-rgb), .35), transparent 70%), repeating-linear-gradient(0deg, transparent 0 22px, rgba(var(--white-rgb), .06) 22px 23px); }
+.cover > * { position: relative; z-index: 1; }
+.cover .mast { font-family: var(--font-body); font-weight: 700; letter-spacing: .2em; font-size: .68rem; text-transform: uppercase; color: var(--sand); }
+.cover .ttl { font-family: var(--font-display); font-size: 1.5rem; line-height: 1.05; }
+.cover .iss { font-size: .78rem; font-weight: 600; color: var(--on-navy-2); }
+.issue:hover .cover, .issue:focus-visible .cover { transform: rotateY(-14deg) translateX(4px); box-shadow: 0 1px 0 rgba(var(--white-rgb), .2) inset, 22px 26px 40px -20px rgba(var(--navy-deep-rgb), .8); }
+.issue:focus-visible { outline: none; }
+.issue:focus-visible .cover { outline: 3px solid var(--sand); outline-offset: 3px; }
+.issue .meta b { display: block; font-family: var(--font-display); font-weight: 500; font-size: 1.05rem; }
+.issue .meta span { font-size: .82rem; color: var(--muted); }
+.subscribe { margin-top: 48px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: center; padding: clamp(22px, 3vw, 36px); border-radius: 20px; background: var(--navy); color: var(--on-navy); }
+.subscribe h3 { font-family: var(--font-display); font-weight: 500; font-size: 1.6rem; color: var(--white); }
+.subscribe p { color: var(--on-navy-muted); margin-top: 6px; }
+.sub-form { display: flex; gap: 10px; flex-wrap: wrap; background: none; padding: 0; box-shadow: none; max-width: none; justify-self: stretch; }
+.sub-form input { flex: 1 1 220px; min-height: 48px; font: 400 .95rem var(--font-body); padding: 0 16px; border-radius: 999px; border: 1.5px solid rgba(var(--white-rgb), .2); background: rgba(var(--white-rgb), .08); color: var(--white); }
+.sub-form input::placeholder { color: var(--on-navy-muted); }
+.sub-form input:focus { outline: none; border-color: var(--sand); }
+.sub-msg { flex-basis: 100%; font-size: .88rem; color: var(--mint-soft); min-height: 1.2em; }
+.cover.photo { padding: 0; background: var(--white); }
+.cover.photo::before { display: none; }
+.cover.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pdf-chip { position: absolute; right: 10px; bottom: 10px; z-index: 2; font-size: .62rem; font-weight: 700; letter-spacing: .12em; padding: 4px 9px; border-radius: 999px; background: var(--green); color: var(--white); }
+.issue { text-decoration: none; }
+.issue .meta b.ta, .issue .meta b.si { font-family: var(--font-ta); font-size: 1.1rem; }
+.issue .meta b.si { font-family: var(--font-si); }
+.issue .meta span { display: block; }
+.issue .meta .read { margin-top: 4px; font-weight: 600; color: var(--green-deep); font-size: .82rem; }
+.issue:hover .meta .read { text-decoration: underline; }
+@media (max-width: 760px) { .subscribe { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .shelf { grid-template-columns: 1fr 1fr; gap: 22px 14px; } .issue .meta b { font-size: .98rem; } }
+@media (prefers-reduced-motion: reduce) { .issue:hover .cover { transform: none; } }
+</style>
+</head>
+<body class="sub page-magazines">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head" id="site-head">
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Grace Ministries International, home">
+      <img class="logo" src="assets/gmi-logo.png" alt="Grace Ministries International" width="640" height="216">
+    </a>
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <div class="nav-drop">
+        <button class="nav-drop-btn" type="button" aria-expanded="false" aria-controls="about-menu">About <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="nav-menu" id="about-menu">
+          <a href="index.html#about"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg></span><b>About GMI</b><small>Who we are</small></a>
+          <a href="pastors.html"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2a5 5 0 0 1 5.5 5.8"/></svg></span><b>Pastors &amp; leaders</b><small>Everyone who serves at GMI</small></a>
+          <a href="beliefs.html"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 8h10"/></svg></span><b>What we believe</b><small>Our statement of faith</small></a>
+          <a href="locations.html"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><b>Locations</b><small>Kuwait City, Fahaheel, Bethel</small></a>
+          <a href="testimonies.html"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><b>Testimonies</b><small>Stories of God at work</small></a>
+          <a href="achievements.html"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg></span><b>Projects &amp; achievements</b><small>Church projects and milestones</small></a>
+        </div>
+      </div>
+      <a href="visit.html">I&rsquo;m new</a>
+      <div class="nav-drop">
+        <button class="nav-drop-btn" type="button" aria-expanded="false" aria-controls="connect-menu">Connect <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="nav-menu" id="connect-menu">
+          <a href="visit.html"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span><b>I’m new</b><small>Plan your first visit</small></a>
+          <a href="salvation.html"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16M6 15l4-4 3 3 5-6"/></svg></span><b>Road to salvation</b><small>Begin a life with Jesus</small></a>
+          <a href="ministries.html"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span><b>Ministries</b><small>Find your place</small></a>
+          <a href="counselling.html"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.3-9.4A5 5 0 0 1 12 6a5 5 0 0 1 9.3 5.6C19.5 16.4 12 21 12 21z"/></svg></span><b>Counselling</b><small>Book a session with Rev. Jeyanthy</small></a>
+          <a href="give.html"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg></span><b>Giving</b><small>Tithes and offerings</small></a>
+          <a href="worship.html"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span><b>Worship resources</b><small>For the worship team</small></a>
+          <a href="login.html"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2"/></svg></span><b>Member login</b><small>Members area: your details</small></a>
+        </div>
+      </div>
+      <div class="nav-drop is-current">
+        <button class="nav-drop-btn" type="button" aria-expanded="false" aria-controls="media-menu">Media <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="nav-menu" id="media-menu">
+          <a href="gallery.html"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></span><b>Photo gallery</b><small>Moments from church life</small></a>
+          <a href="videos.html"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg></span><b>Videos & sermons</b><small>Messages and worship</small></a>
+          <a href="podcast.html"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg></span><b>Podcast</b><small>Reach The Destiny</small></a>
+          <a href="word.html"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg></span><b>Hear the Word</b><small>Posters and audio</small></a>
+          <a href="magazines.html" aria-current="page"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></span><b>Magazines & newsletters</b><small>Read past issues</small></a>
+          <a href="news.html"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg></span><b>News & events</b><small>What’s coming up</small></a>
+        </div>
+      </div>
+      <a class="nav-cta" href="index.html#prayer">Prayer</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <div>
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Media</span><span aria-hidden="true">/</span><span aria-current="page">Magazines & newsletters</span></nav>
+        <p class="eyebrow">Media</p>
+        <h1 id="page-title">Magazines &amp; newsletters</h1>
+        <p class="lede">GMI books and magazines in Tamil and Sinhala, free to read and download.</p>
+      </div>
+      <div class="hero-side">
+        <div class="hero-stats">
+          <div class="hero-stat"><b class="num" id="stat-books">4</b><span>Books</span></div>
+          <div class="hero-stat"><b class="num" id="stat-issues">4</b><span>Magazines</span></div>
+          <div class="hero-stat"><b>2</b><span>Languages</span></div>
+        </div>
+        <a class="btn btn-line" href="mailto:Admin@gmi-church.org?subject=Hard%20copy%20request">Request a hard copy</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="books-title">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow">Books</p><h2 id="books-title">Books by Rev. Jeyanthy M. Nesan</h2><p class="lede">Published by Grace Ministries in Tamil and Sinhala. Free to read and download.</p></div>
+      <div class="shelf" id="books"></div>
+    </div>
+  </section>
+  <section class="section" aria-labelledby="issues-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow">Archive</p><h2 id="issues-title">Read our magazines</h2><p class="lede">Our magazines and articles are free to download; for hard copies, write to us at <a href="mailto:Admin@gmi-church.org">Admin@gmi-church.org</a>.</p></div>
+      <div class="filters" id="filters" role="group" aria-label="Filter by language"></div>
+      <div class="shelf" id="shelf"></div>
+      
+      <div class="subscribe" data-reveal>
+        <div><p class="eyebrow">Newsletter</p><h3>Get the newsletter by email</h3><p>News, events and teaching from GMI, a few times a year.</p></div>
+        <form class="sub-form" id="sub-form" novalidate>
+          <label class="sr-only" for="sub-email">Email address</label>
+          <input type="email" id="sub-email" placeholder="your@email.com" autocomplete="email" required>
+          <button class="btn btn-sand" type="submit">Subscribe</button>
+          <p class="sub-msg" id="sub-msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="section media-more" aria-labelledby="more-title">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow">More from GMI</p><h2 id="more-title">Keep exploring</h2></div>
+      <div class="more-grid">
+        <a class="more-card spot-card" href="gallery.html" data-reveal><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></span><b>Photo gallery</b><small>Moments from church life</small></a>
+        <a class="more-card spot-card" href="videos.html" data-reveal><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg></span><b>Videos & sermons</b><small>Messages and worship</small></a>
+        <a class="more-card spot-card" href="podcast.html" data-reveal><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg></span><b>Podcast</b><small>Reach The Destiny</small></a>
+        <a class="more-card spot-card" href="word.html" data-reveal><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg></span><b>Hear the Word</b><small>Posters and audio</small></a>
+        <a class="more-card spot-card" href="news.html" data-reveal><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg></span><b>News & events</b><small>What’s coming up</small></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot" id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html" aria-label="Grace Ministries International, home">
+          <img class="logo" src="assets/gmi-logo.png" alt="Grace Ministries International" width="640" height="216">
+        </a>
+        <p>A church family in Kuwait worshipping in Tamil, Sinhala and English.</p>
+        <div class="socials">
+          <a href="https://www.facebook.com/gmichurchkuwait/" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8V6.2c0-.8.2-1.2 1.4-1.2H17V2h-2.6C11.3 2 10 3.5 10 6v2H8v3h2v11h4V11h2.6l.4-3h-3Z"/></svg></a>
+          <a href="https://www.instagram.com/rtdkuwait/" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
+          <a href="https://www.youtube.com/channel/UCj0CvHyhEA3Mh9GHxU7CbJQ" aria-label="YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15.1V8.9l5.8 3.1-5.8 3.1Z"/></svg></a>
+        </div>
+        <ul class="foot-contact" style="margin-top:18px">
+          <li><b>Call</b><a href="tel:+96555638119" class="num">+965 5563 8119</a></li>
+          <li><b>Email</b><a href="mailto:Admin@gmi-church.org">Admin@gmi-church.org</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>About</h4>
+        <ul>
+          <li><a href="index.html#about">About GMI</a></li>
+          <li><a href="pastors.html">Pastors &amp; leaders</a></li>
+          <li><a href="beliefs.html">What we believe</a></li>
+          <li><a href="locations.html">Locations</a></li>
+          <li><a href="testimonies.html">Testimonies</a></li>
+          <li><a href="achievements.html">Projects &amp; achievements</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="visit.html">I’m new</a></li>
+          <li><a href="salvation.html">Road to salvation</a></li>
+          <li><a href="ministries.html">Ministries</a></li>
+          <li><a href="counselling.html">Counselling</a></li>
+          <li><a href="give.html">Giving</a></li>
+          <li><a href="worship.html">Worship resources</a></li>
+          <li><a href="login.html">Member login</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Media</h4>
+        <ul>
+          <li><a href="gallery.html">Photo gallery</a></li>
+          <li><a href="videos.html">Videos & sermons</a></li>
+          <li><a href="podcast.html">Podcast</a></li>
+          <li><a href="word.html">Hear the Word</a></li>
+          <li><a href="magazines.html">Magazines & newsletters</a></li>
+          <li><a href="news.html">News & events</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-promise">Our promise for 2026 &middot; <b>Jeremiah 1:18</b> &middot; &ldquo;I have made thee this day a defenced city, and an iron pillar&hellip;&rdquo;</p>
+    <div class="foot-base">
+      <span>&copy; <span id="yr">2026</span> Grace Ministries International. All rights reserved. &middot; <a href="privacy.html">Privacy</a></span>
+      <span class="langs"><span class="ta" lang="ta">தமிழ்</span> &middot; <span class="si" lang="si">සිංහල</span> &middot; English</span>
+    </div>
+  </div>
+</footer>
+<script>
+// ===== Edit this list to manage magazines (newest first) =====
+// lang: filter group   cover: cover image   pdf: link to the PDF (opens in a new tab)
+var ISSUES = [
+  { lang: 'Tamil', title: 'கிருபையின் கிரியை', sub: 'Kirubaiyin Kiriyai · Issue 48', note: 'Christmas issue · Tamil', cover: 'assets/magazines/december-issue48.jpg',
+    pdf: 'https://storage.googleapis.com/wzukusers/user-30971956/documents/6a0de00973994a77b5ef97d2879dca7b/23%20December%20Magazine%20Tamil.pdf' },
+  { lang: 'Sinhala', title: 'කරුණාවේ ක්‍රියා', sub: 'Karunawe Kriya · Issue 48', note: 'Christmas issue · Sinhala', cover: 'assets/magazines/december-issue48.jpg',
+    pdf: 'https://storage.googleapis.com/wzukusers/user-30971956/documents/9be7c38b7a9b4a7ea1be8da47ee75eb2/23%20December%20Magazine%20Sinhala.pdf' },
+  { lang: 'Tamil', title: 'Anniversary magazine', sub: 'Tamil edition', note: 'Anniversary issue · Tamil', cover: 'assets/magazines/anniversary-tamil.jpg',
+    pdf: 'https://storage.googleapis.com/wzukusers/user-30971956/documents/6469cc065e96423596c4e65c750cffba/Annivasary%20magazine%20-Tamil.pdf' },
+  { lang: 'Sinhala', title: 'Anniversary magazine', sub: 'Sinhala edition', note: 'Anniversary issue · Sinhala', cover: 'assets/magazines/anniversary-sinhala.jpg',
+    pdf: 'https://storage.googleapis.com/wzukusers/user-30971956/documents/13659a4d361c4f29b8e12624e5c9bbe2/Annivasary%20magazine%20-Sinhala.pdf' }
+];
+// ===== Books (PDFs and covers live in assets/books/) =====
+var BOOKS = [
+  { lang: 'Tamil', title: 'ஜெயம்கொள்ள 7 திறவுகோல்கள்', sub: 'Healing: 7 Keys · 2019', cover: 'assets/books/7-keys-tamil.jpg', pdf: 'assets/books/7-keys-tamil.pdf' },
+  { lang: 'Sinhala', title: 'ජයග්‍රහණයට යතුරු 7', sub: 'Healing: 7 Keys · 2019', cover: 'assets/books/7-keys-sinhala.jpg', pdf: 'assets/books/7-keys-sinhala.pdf' },
+  { lang: 'Tamil', title: 'செழிமைக்கு ஒருவழி அறிக்கை', sub: 'Selimaikku Oruvazhi Arikkai · 2nd edition', cover: 'assets/books/selimaikku-oruvazhi-arikkai-tamil.jpg', pdf: 'assets/books/selimaikku-oruvazhi-arikkai-tamil.pdf' },
+  { lang: 'Sinhala', title: 'සඵලත්වයට එක් මගක් ප්‍රකාශය', sub: 'Sapalathwayata Ek Magak · 2nd edition', cover: 'assets/books/sapalathwayata-ek-magak-sinhala.jpg', pdf: 'assets/books/sapalathwayata-ek-magak-sinhala.pdf' }
+];
+
+// Filter chips: build from a list of category names, call onPick(name or 'All')
+function buildFilters(el, cats, counts, onPick) {
+  el.innerHTML = ['All'].concat(cats).map(function (c, i) {
+    return '<button type="button" class="chip-btn" aria-pressed="' + (i === 0) + '" data-cat="' + GMI.esc(c) + '">' + GMI.esc(c) + '<span class="n">' + (c === 'All' ? counts.All : counts[c]) + '</span></button>';
+  }).join('');
+  el.addEventListener('click', function (e) {
+    var b = e.target.closest('.chip-btn'); if (!b) return;
+    el.querySelectorAll('.chip-btn').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    onPick(b.dataset.cat);
+  });
+}
+function uniq(list, key) { var seen = {}, out = [], counts = { All: list.length }; list.forEach(function (x) { var k = x[key]; counts[k] = (counts[k] || 0) + 1; if (!seen[k]) { seen[k] = 1; out.push(k); } }); return { cats: out, counts: counts }; }
+
+document.addEventListener('DOMContentLoaded', function () {
+  var shelf = document.getElementById('shelf');
+  function card(it, i, verb) {
+    var langCls = it.lang === 'Tamil' ? ' class="ta" lang="ta"' : it.lang === 'Sinhala' ? ' class="si" lang="si"' : '';
+    return '<a class="issue" href="' + GMI.esc(it.pdf) + '" target="_blank" rel="noopener" data-reveal style="--d:' + (i % 4) + '" aria-label="Read ' + GMI.esc(it.sub) + ' (' + GMI.esc(it.lang) + ', PDF, opens in a new tab)">' +
+      '<span class="cover photo"><img src="' + GMI.esc(it.cover) + '" alt="" loading="lazy"><span class="pdf-chip">PDF</span></span>' +
+      '<span class="meta"><b' + langCls + '>' + GMI.esc(it.title) + '</b><span>' + GMI.esc(it.sub) + '</span><span class="read">' + verb + ' · ' + GMI.esc(it.lang) + '</span></span></a>';
+  }
+  var books = document.getElementById('books');
+  books.innerHTML = BOOKS.map(function (b, i) { return card(b, i, 'Read free'); }).join('');
+  GMI.refresh(books);
+  document.getElementById('stat-books').textContent = BOOKS.length;
+  function render(cat) {
+    shelf.innerHTML = ISSUES.map(function (it, i) {
+      if (cat !== 'All' && it.lang !== cat) return '';
+      return card(it, i, 'Read free');
+    }).join('');
+    GMI.refresh(shelf);
+  }
+  var u = uniq(ISSUES, 'lang');
+  document.getElementById('stat-issues').textContent = ISSUES.length;
+  buildFilters(document.getElementById('filters'), u.cats, u.counts, render);
+  render('All');
+  document.getElementById('sub-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = document.getElementById('sub-email').value.trim(), msg = document.getElementById('sub-msg');
+    msg.textContent = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) ? 'Preview only: sign-ups aren\u2019t connected yet, so nothing was saved.' : 'Please enter a valid email address.';
+  });
+});
+</script>
+<script src="assets/bottom-nav.js"></script>
+<script src="assets/chatbot.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+# Hostinger (Apache): always HTTPS, friendly 404 page
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+ErrorDocument 404 /404.html
