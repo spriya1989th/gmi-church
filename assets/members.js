@@ -1,25 +1,37 @@
 /* GMI Members area: sign in, self-care profile, and the pastors' dashboard.
-   Talks to the church CRM database (Supabase project "gmi-church-crm").
-   Access rules live in the database: members can only read and change their own record,
-   pastors and admins (staff_roles table) can see everyone. Nothing here can widen that. */
+   Talks to the members API on the church's Hostinger hosting (api/, MySQL).
+   Access rules live on the server: members can only read and change their own record,
+   pastors and admins can see everyone. Nothing in this file can widen that. */
 (function () {
   'use strict';
 
-  var SUPABASE_URL = 'https://ujbfyzlbytlkfwjuxply.supabase.co';
-  var SUPABASE_KEY = 'sb_publishable_0HXyxMzWjEhZJiTlhaG6mw_xsW6Twn0'; // public key, safe in the browser
-  var BUCKET = 'member-files';
+  var API = 'api/';
   var OFFICE_WA = 'https://wa.me/96555638119';
   var MAX_MB = 5;
 
   var root = document.getElementById('portal');
-  if (!root || !window.supabase) return;
-  var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
-    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'implicit' }
-  });
+  if (!root) return;
   var here = location.origin + location.pathname;
 
-  // opened from a password-reset email? then ask for a new password before anything else
-  var state = { user: null, role: null, me: null, family: [], all: [], recovering: /type=recovery/.test(location.hash) };
+  var state = { role: null, staff: false, me: null, all: [], resetToken: null };
+
+  // One call to the server. Resolves with its JSON, or rejects with its error message.
+  function api(action, body, isForm) {
+    return fetch(API + '?action=' + action, {
+      method: 'POST', credentials: 'same-origin',
+      headers: isForm ? { 'X-GMI': '1' } : { 'X-GMI': '1', 'Content-Type': 'application/json' },
+      body: isForm ? body : JSON.stringify(body || {})
+    }).then(function (r) {
+      return r.json().catch(function () { return { error: 'The members area isn\u2019t available right now (' + r.status + ').' }; }).then(function (d) {
+        if (d.error) { var e = new Error(d.error); e.status = r.status; throw e; }
+        return d;
+      });
+    });
+  }
+  function fileUrl(m, kind) {
+    var p = kind === 'photo' ? m.photo_path : m.baptism_cert_path;
+    return p ? API + '?action=file&member_id=' + m.id + '&kind=' + kind + '&v=' + encodeURIComponent(p) : null;
+  }
 
   // ---------- small helpers ----------
   function $(sel, el) { return (el || root).querySelector(sel); }
@@ -45,7 +57,7 @@
   }
   function friendlyError(err) {
     var m = (err && (err.message || err.error_description || err)) + '';
-    if (/database error saving new user|EMAIL_NOT_IN_CRM/i.test(m)) return 'We couldn’t find this email in the church records. Please use the email address you gave the church, or message the church office.';
+    if (/EMAIL_NOT_IN_CRM/.test(m)) return 'We couldn’t find this email in the church records. Please use the email address you gave the church, or message the church office.';
     if (/invalid login credentials/i.test(m)) return 'That email and password don’t match. Check them and try again, or use “Forgot password”.';
     if (/email not confirmed/i.test(m)) return 'Please confirm your email first. Open the email we sent you and tap the link.';
     if (/password should be at least|weak/i.test(m)) return 'Please choose a longer password: at least 8 characters.';
@@ -53,7 +65,7 @@
     if (/failed to fetch|network/i.test(m)) return 'We can’t reach the church system right now. Check your internet connection and try again.';
     if (/payload too large|exceeded the maximum/i.test(m)) return 'That file is too large. Please choose one under ' + MAX_MB + ' MB.';
     if (/mime type|not supported/i.test(m)) return 'That file type isn’t supported. Please use a JPG, PNG or PDF.';
-    return 'Something went wrong: ' + m;
+    return m; // the server already sends plain-English messages
   }
   function msg(view, text, kind) {
     var el = $('[data-view="' + view + '"] .p-msg');
@@ -74,10 +86,9 @@
     e.preventDefault();
     var f = e.target, btn = $('button[type=submit]', f); msg('signin', '');
     busy(btn, true, 'Signing in…');
-    sb.auth.signInWithPassword({ email: f.email.value.trim().toLowerCase(), password: f.password.value }).then(function (r) {
-      busy(btn, false);
-      if (r.error) return msg('signin', friendlyError(r.error));
-    });
+    api('login', { email: f.email.value.trim().toLowerCase(), password: f.password.value })
+      .then(function () { busy(btn, false); f.reset(); loadApp(); })
+      .catch(function (err) { busy(btn, false); msg('signin', friendlyError(err)); });
   });
 
   // first time: create password
@@ -88,14 +99,12 @@
     if (f.password.value !== f.password2.value) return msg('signup', 'The two passwords don’t match.');
     busy(btn, true, 'Creating…');
     var email = f.email.value.trim().toLowerCase();
-    sb.auth.signUp({ email: email, password: f.password.value, options: { emailRedirectTo: here } }).then(function (r) {
-      busy(btn, false);
-      if (r.error) return msg('signup', friendlyError(r.error));
-      if (r.data && r.data.session) return; // email confirmation switched off: signed in straight away
+    api('signup', { email: email, password: f.password.value }).then(function () {
+      busy(btn, false); f.reset();
       $('#sent-to').textContent = email;
       $('#sent-what').textContent = 'confirm your email address. After that you can sign in with your new password.';
       show('sent');
-    });
+    }).catch(function (err) { busy(btn, false); msg('signup', friendlyError(err)); });
   });
 
   // forgot password
@@ -104,13 +113,12 @@
     var f = e.target, btn = $('button[type=submit]', f); msg('forgot', '');
     busy(btn, true, 'Sending…');
     var email = f.email.value.trim().toLowerCase();
-    sb.auth.resetPasswordForEmail(email, { redirectTo: here }).then(function (r) {
+    api('forgot', { email: email }).then(function () {
       busy(btn, false);
-      if (r.error && !/not found/i.test(r.error.message)) return msg('forgot', friendlyError(r.error));
       $('#sent-to').textContent = email;
-      $('#sent-what').textContent = 'set a new password (if this email is in the church records).';
+      $('#sent-what').textContent = 'set a new password (if this email has a members account).';
       show('sent');
-    });
+    }).catch(function (err) { busy(btn, false); msg('forgot', friendlyError(err)); });
   });
 
   // set a new password after opening the reset link
@@ -120,18 +128,19 @@
     if (f.password.value.length < 8) return msg('newpass', 'Please choose a password with at least 8 characters.');
     if (f.password.value !== f.password2.value) return msg('newpass', 'The two passwords don’t match.');
     busy(btn, true, 'Saving…');
-    sb.auth.updateUser({ password: f.password.value }).then(function (r) {
-      busy(btn, false);
-      if (r.error) return msg('newpass', friendlyError(r.error));
-      state.recovering = false; toast('Your new password is saved.');
-      history.replaceState(null, '', here); state.user = r.data.user; loadApp();
-    });
+    api('reset', { token: state.resetToken, password: f.password.value }).then(function () {
+      busy(btn, false); f.reset(); state.resetToken = null;
+      toast('Your new password is saved.'); loadApp();
+    }).catch(function (err) { busy(btn, false); msg('newpass', friendlyError(err)); });
   });
 
   root.addEventListener('click', function (e) {
     var go = e.target.closest('[data-go]');
     if (go) { e.preventDefault(); ['signin', 'signup', 'forgot'].forEach(function (v) { msg(v, ''); }); show(go.getAttribute('data-go')); }
-    if (e.target.closest('[data-signout]')) { e.preventDefault(); sb.auth.signOut().then(function () { location.hash = ''; }); }
+    if (e.target.closest('[data-signout]')) {
+      e.preventDefault();
+      api('logout').finally(function () { state = { role: null, staff: false, me: null, all: [], resetToken: null }; $('#me-panel').innerHTML = ''; show('signin'); });
+    }
   });
 
   // password show/hide
@@ -142,42 +151,35 @@
   });
 
   // ---------- session ----------
-  sb.auth.onAuthStateChange(function (event, session) {
-    // Supabase asks us not to call it again from inside this callback, so follow-up work is deferred.
-    if (event === 'PASSWORD_RECOVERY') { state.recovering = true; setTimeout(function () { show('newpass'); }, 0); return; }
-    if (event === 'SIGNED_OUT') { state = { user: null, role: null, me: null, family: [], all: [], recovering: false }; show('signin'); return; }
-    if (session && session.user && !state.recovering && (event === 'SIGNED_IN' || event === 'INITIAL_SESSION')) {
-      if (state.user && state.user.id === session.user.id && event === 'SIGNED_IN' && state.me) return; // token refresh on tab focus
-      state.user = session.user; setTimeout(loadApp, 0);
-    } else if (!session && event === 'INITIAL_SESSION') {
-      var h = location.hash;
-      if (/error_description=/.test(h)) {
-        var d = decodeURIComponent((h.match(/error_description=([^&]+)/) || [])[1] || '').replace(/\+/g, ' ');
-        msg('signin', /expired|invalid/i.test(d) ? 'That link has expired. Please sign in, or use “Forgot password” to get a new link.' : d);
-        history.replaceState(null, '', here);
-      }
-      show('signin');
-    }
-  });
+  // Links from emails arrive as login.html#verify=TOKEN or #reset=TOKEN.
+  function start() {
+    var h = location.hash, m;
+    if ((m = h.match(/^#verify=([a-f0-9]{64})$/))) {
+      history.replaceState(null, '', here);
+      api('verify', { token: m[1] }).then(function () { toast('Your email is confirmed. Welcome!'); loadApp(); })
+        .catch(function (err) { loadApp(function () { msg('signin', friendlyError(err)); toast(friendlyError(err), 'err'); }); });
+    } else if ((m = h.match(/^#reset=([a-f0-9]{64})$/))) {
+      history.replaceState(null, '', here);
+      state.resetToken = m[1]; show('newpass');
+    } else return false;
+    return true;
+  }
+  if (!start()) loadApp();
+  // the email link can also open while this page is already showing: react to the new #verify / #reset
+  window.addEventListener('hashchange', start);
 
-  function loadApp() {
-    if (state.recovering) { show('newpass'); return; }
+  function loadApp(after) {
     show('loading');
-    var uid = state.user.id;
-    Promise.all([
-      sb.from('staff_roles').select('role').eq('user_id', uid).maybeSingle(),
-      sb.from('members').select('*').eq('user_id', uid).maybeSingle()
-    ]).then(function (res) {
-      if (res[0].error || res[1].error) throw (res[0].error || res[1].error);
-      state.role = res[0].data ? res[0].data.role : null;
-      state.me = res[1].data;
-      if (location.hash) history.replaceState(null, '', here);
-      $('#who-name').textContent = state.me ? state.me.full_name : state.user.email;
-      $('#who-role').textContent = state.role ? roleLabel(state.role) : 'Member';
-      $('#tab-staff').hidden = !state.role;
+    api('me').then(function (d) {
+      if (!d.user) { show('signin'); if (after) after(); return; }
+      state.role = d.user.role; state.staff = d.staff; state.me = d.member; state.all = [];
+      $('#who-name').textContent = state.me ? state.me.full_name : d.user.email;
+      $('#who-role').textContent = state.staff ? roleLabel(state.role) : 'Member';
+      $('#tab-staff').hidden = !state.staff;
       show('app');
       if (state.me) { renderMe(); } else { $('#me-panel').innerHTML = noRecordHtml(); }
-      openTab(state.role && !state.me ? 'staff' : 'me');
+      openTab(state.staff && !state.me ? 'staff' : 'me');
+      if (after) after();
     }).catch(function (err) { show('signin'); msg('signin', friendlyError(err)); });
   }
   function roleLabel(r) { return { super_admin: 'Super admin', admin: 'Admin', senior_pastor: 'Senior pastor', pastor: 'Pastor' }[r] || r; }
@@ -194,20 +196,12 @@
   $$('.p-tab').forEach(function (b) { b.addEventListener('click', function () { openTab(b.dataset.tab); }); });
 
   // ---------- files ----------
-  function signed(path) {
-    if (!path) return Promise.resolve(null);
-    return sb.storage.from(BUCKET).createSignedUrl(path, 3600).then(function (r) { return r.data ? r.data.signedUrl : null; });
-  }
   function uploadFile(memberId, kind, file) {
     if (!file) return Promise.reject(new Error('No file chosen'));
     if (file.size > MAX_MB * 1024 * 1024) return Promise.reject(new Error('Payload too large'));
-    var ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '');
-    var path = memberId + '/' + kind + '-' + Date.now() + '.' + ext;
-    return sb.storage.from(BUCKET).upload(path, file, { upsert: false, contentType: file.type || undefined }).then(function (r) {
-      if (r.error) throw r.error; return path;
-    });
+    var fd = new FormData(); fd.append('member_id', memberId); fd.append('kind', kind); fd.append('file', file);
+    return api('upload', fd, true).then(function (d) { return d.member; });
   }
-  function removeFile(path) { return path ? sb.storage.from(BUCKET).remove([path]) : Promise.resolve(); }
 
   // ---------- my profile ----------
   var LOCS = ['Bethel', 'Fahaheel', 'NECK, Kuwait City'];
@@ -284,19 +278,18 @@
   }
   function paintPhoto(el, m) {
     if (!el || !m.photo_path) return;
-    signed(m.photo_path).then(function (u) { if (u) el.innerHTML = '<img src="' + esc(u) + '" alt="Photo of ' + esc(m.full_name) + '">'; });
+    el.innerHTML = '<img src="' + esc(fileUrl(m, 'photo')) + '" alt="Photo of ' + esc(m.full_name) + '">';
   }
 
   // one wiring for both "my profile" and the staff edit view
   function wireProfile(panel, m, onSaved) {
     function patch(fields, btn) {
       busy(btn, true, 'Saving…');
-      return sb.from('members').update(fields).eq('id', m.id).select().single().then(function (r) {
+      return api('member_update', { id: m.id, fields: fields }).then(function (d) {
         busy(btn, false);
-        if (r.error) { toast(friendlyError(r.error), 'err'); throw r.error; }
-        Object.assign(m, r.data); onSaved && onSaved(r.data); toast('Saved.');
-        return r.data;
-      });
+        Object.assign(m, d.member); onSaved && onSaved(m); toast('Saved.');
+        return m;
+      }, function (err) { busy(btn, false); toast(friendlyError(err), 'err'); throw err; });
     }
     var same = $('[data-form=contact] [name=same]', panel);
     function syncSame() { var f = $('[data-form=contact]', panel); if (same.checked) { f.whatsapp.value = f.phone_callback.value; } f.whatsapp.readOnly = same.checked; }
@@ -322,94 +315,70 @@
         if (!row.full_name || !row.relationship) return toast('Please add a name and relationship.', 'err');
         busy(btn, true, 'Saving…');
         var fid = f.getAttribute('data-fid');
-        var q = fid ? sb.from('family_members').update(row).eq('id', fid) : sb.from('family_members').insert(Object.assign({ member_id: m.id }, row));
-        q.then(function (r) {
+        api('family_save', Object.assign({ member_id: m.id, id: fid || null }, row)).then(function () {
           busy(btn, false);
-          if (r.error) return toast(friendlyError(r.error), 'err');
           toast(fid ? 'Saved.' : 'Family member added.');
           if (!fid) { f.reset(); var det = f.closest('details'); if (det) det.open = false; }
           loadFamily(panel, m.id);
-        });
+        }, function (err) { busy(btn, false); toast(friendlyError(err), 'err'); });
       }
     });
 
     panel.addEventListener('change', function (e) {
       var t = e.target;
-      if (t.matches('[data-photo-input]') && t.files[0]) {
-        var old = m.photo_path;
-        toast('Uploading your photo…', 'info');
-        uploadFile(m.id, 'photo', t.files[0]).then(function (path) { return patch({ photo_path: path }).then(function () { return removeFile(old); }); })
-          .then(function () { if (panel.id === 'me-panel') renderMe(); else openMember(m.id); })
-          .catch(function (err) { toast(friendlyError(err), 'err'); });
-      }
-      if (t.matches('[data-cert-input]') && t.files[0]) {
-        var oldc = m.baptism_cert_path;
-        toast('Uploading the certificate…', 'info');
-        uploadFile(m.id, 'baptism-certificate', t.files[0]).then(function (path) { return patch({ baptism_cert_path: path }).then(function () { return removeFile(oldc); }); })
-          .then(function () { if (panel.id === 'me-panel') renderMe(); else openMember(m.id); })
+      var kind = t.matches('[data-photo-input]') ? 'photo' : t.matches('[data-cert-input]') ? 'cert' : '';
+      if (kind && t.files[0]) {
+        toast(kind === 'photo' ? 'Uploading the photo…' : 'Uploading the certificate…', 'info');
+        uploadFile(m.id, kind, t.files[0]).then(function (updated) { Object.assign(m, updated); onSaved && onSaved(m); toast('Saved.'); refresh(); })
           .catch(function (err) { toast(friendlyError(err), 'err'); });
       }
     });
 
     panel.addEventListener('click', function (e) {
       var t = e.target;
-      if (t.closest('[data-cert-view]')) { signed(m.baptism_cert_path).then(function (u) { if (u) window.open(u, '_blank', 'noopener'); }); }
-      if (t.closest('[data-cert-remove]') && confirmDel('Remove the baptism certificate?')) {
-        var p = m.baptism_cert_path; patch({ baptism_cert_path: null }).then(function () { return removeFile(p); }).then(function () { panel.id === 'me-panel' ? renderMe() : openMember(m.id); });
-      }
-      if (t.closest('[data-photo-remove]') && confirmDel('Remove your photo?')) {
-        var pp = m.photo_path; patch({ photo_path: null }).then(function () { return removeFile(pp); }).then(function () { panel.id === 'me-panel' ? renderMe() : openMember(m.id); });
+      if (t.closest('[data-cert-view]')) window.open(fileUrl(m, 'cert'), '_blank', 'noopener');
+      var rm = t.closest('[data-cert-remove]') ? 'cert' : t.closest('[data-photo-remove]') ? 'photo' : '';
+      if (rm && confirmDel(rm === 'cert' ? 'Remove the baptism certificate?' : 'Remove the photo?')) {
+        api('file_remove', { member_id: m.id, kind: rm }).then(function (d) { Object.assign(m, d.member); onSaved && onSaved(m); toast('Removed.'); refresh(); })
+          .catch(function (err) { toast(friendlyError(err), 'err'); });
       }
       var ed = t.closest('[data-fam-edit]');
-      if (ed) { var li = ed.closest('li'); var f = (panel._family || []).filter(function (x) { return x.id === li.dataset.fid; })[0]; if (f) li.innerHTML = familyForm(f); }
+      if (ed) { var li = ed.closest('li'); var f = (panel._family || []).filter(function (x) { return String(x.id) === li.dataset.fid; })[0]; if (f) li.innerHTML = familyForm(f); }
       if (t.closest('[data-fam-cancel]')) loadFamily(panel, m.id);
       var del = t.closest('[data-fam-del]');
       if (del && confirmDel('Remove this person from your family list?')) {
-        sb.from('family_members').delete().eq('id', del.closest('li').dataset.fid).then(function (r) {
-          if (r.error) return toast(friendlyError(r.error), 'err');
-          toast('Removed.'); loadFamily(panel, m.id);
-        });
+        api('family_delete', { id: +del.closest('li').dataset.fid }).then(function () { toast('Removed.'); loadFamily(panel, m.id); })
+          .catch(function (err) { toast(friendlyError(err), 'err'); });
       }
     });
+    function refresh() { if (panel.id === 'me-panel') renderMe(); else openMember(m.id); }
   }
   function confirmDel(q) { return window.confirm(q); }
 
   function loadFamily(panel, memberId) {
     panel = panel || $('#me-panel'); memberId = memberId || (state.me && state.me.id);
     var list = $('[data-family-list]', panel); if (!list || !memberId) return;
-    sb.from('family_members').select('*').eq('member_id', memberId).order('created_at').then(function (r) {
-      if (r.error) { list.innerHTML = '<li class="p-empty">' + esc(friendlyError(r.error)) + '</li>'; return; }
-      panel._family = r.data;
-      list.innerHTML = r.data.length ? r.data.map(function (f) {
+    api('family_list', { member_id: memberId }).then(function (r) {
+      var fam = r.family.map(function (f) { f.is_baptized = f.is_baptized == null ? null : !!+f.is_baptized; return f; });
+      panel._family = fam;
+      list.innerHTML = fam.length ? fam.map(function (f) {
         var bits = [f.relationship, f.date_of_birth ? 'Born ' + fmtDate(f.date_of_birth) : '', f.is_baptized === true ? 'Baptised' : '', f.phone || ''].filter(Boolean);
         return '<li data-fid="' + esc(f.id) + '"><span class="p-av sm">' + esc(initials(f.full_name)) + '</span><div><b>' + esc(f.full_name) + '</b><small>' + esc(bits.join(' · ')) + '</small></div>' +
           '<span class="p-row-actions"><button type="button" class="p-link" data-fam-edit>Edit</button><button type="button" class="p-link danger" data-fam-del>Remove</button></span></li>';
       }).join('') : '<li class="p-empty">No family members added yet.</li>';
-    });
+    }).catch(function (err) { list.innerHTML = '<li class="p-empty">' + esc(friendlyError(err)) + '</li>'; });
   }
 
   // ---------- staff dashboard ----------
   function loadAll() {
     var box = $('#staff-list'); box.innerHTML = '<p class="p-empty">Loading members…</p>';
-    Promise.all([
-      sb.from('members').select('*').order('full_name'),
-      sb.from('family_members').select('member_id')
-    ]).then(function (res) {
-      if (res[0].error) throw res[0].error;
-      state.all = res[0].data;
-      var fam = {}; (res[1].data || []).forEach(function (f) { fam[f.member_id] = (fam[f.member_id] || 0) + 1; });
-      state.famCount = fam;
-      var a = state.all;
+    api('members_list').then(function (d) {
+      var a = state.all = d.members;
       $('#st-total').textContent = a.length;
-      $('#st-active').textContent = a.filter(function (m) { return m.user_id; }).length;
+      $('#st-active').textContent = a.filter(function (m) { return m.signed_up; }).length;
       $('#st-baptised').textContent = a.filter(function (m) { return m.baptism_date || m.baptism_church; }).length;
-      $('#st-family').textContent = (res[1].data || []).length;
+      $('#st-family').textContent = a.reduce(function (n, m) { return n + m.family_count; }, 0);
       renderList();
-      var paths = a.filter(function (m) { return m.photo_path; }).map(function (m) { return m.photo_path; });
-      if (paths.length) sb.storage.from(BUCKET).createSignedUrls(paths, 3600).then(function (r) {
-        state.thumbs = {}; (r.data || []).forEach(function (x) { if (x.signedUrl) state.thumbs[x.path] = x.signedUrl; });
-        renderList();
-      });
     }).catch(function (err) { box.innerHTML = '<p class="p-empty">' + esc(friendlyError(err)) + '</p>'; });
   }
   function renderList() {
@@ -421,14 +390,14 @@
     });
     $('#st-count').textContent = rows.length === state.all.length ? rows.length + ' members' : rows.length + ' of ' + state.all.length + ' members';
     box.innerHTML = rows.length ? '<ul class="p-mlist">' + rows.map(function (m) {
-      var th = m.photo_path && state.thumbs && state.thumbs[m.photo_path];
+      var th = fileUrl(m, 'photo');
       return '<li><button type="button" data-open="' + esc(m.id) + '">' +
         (th ? '<img class="p-av" src="' + esc(th) + '" alt="">' : '<span class="p-av">' + esc(initials(m.full_name)) + '</span>') +
         '<span class="p-m-main"><b>' + esc(m.full_name) + '</b><small>' + esc(m.email) + '</small></span>' +
         '<span class="p-m-col">' + esc(m.home_location || '—') + '</span>' +
         '<span class="p-m-col">' + esc(m.whatsapp || m.phone_callback || '—') + '</span>' +
         '<span class="p-m-col">' + (m.baptism_date ? 'Baptised ' + esc(fmtDate(m.baptism_date)) : m.baptism_church ? 'Baptised' : '—') + '</span>' +
-        '<span class="p-pill ' + (m.user_id ? 'on' : '') + '">' + (m.user_id ? 'Signed up' : 'Not signed up') + '</span>' +
+        '<span class="p-pill ' + (m.signed_up ? 'on' : '') + '">' + (m.signed_up ? (m.role && m.role !== 'member' ? roleLabel(m.role) : 'Signed up') : 'Not signed up') + '</span>' +
       '</button></li>';
     }).join('') + '</ul>' : '<p class="p-empty">' + (state.all.length ? 'No members match your search.' : 'No members yet. Add the first one with “Add a member”.') + '</p>';
   }
@@ -437,18 +406,22 @@
   $('#staff-list').addEventListener('click', function (e) { var b = e.target.closest('[data-open]'); if (b) openMember(b.getAttribute('data-open')); });
 
   function openMember(id) {
-    var m = state.all.filter(function (x) { return x.id === id; })[0]; if (!m) return;
+    var m = state.all.filter(function (x) { return String(x.id) === String(id); })[0]; if (!m) return;
     var d = $('#st-detail');
     var wa = waLink(m.whatsapp);
     d.innerHTML =
       '<div class="p-card p-head">' +
         '<div class="p-photo" data-photo><span>' + esc(initials(m.full_name)) + '</span></div>' +
-        '<div class="p-head-txt"><h2>' + esc(m.full_name) + '</h2><p>' + esc(m.email) + ' · ' + (m.user_id ? 'signed up' : 'not signed up yet') + '</p>' +
+        '<div class="p-head-txt"><h2>' + esc(m.full_name) + '</h2><p>' + esc(m.email) + ' · ' + (m.signed_up ? 'signed up' : 'not signed up yet') + '</p>' +
           '<div class="p-head-actions">' + (wa ? '<a class="btn btn-sand" href="' + esc(wa) + '" target="_blank" rel="noopener">WhatsApp</a>' : '') +
           (m.phone_callback ? '<a class="btn btn-line-dark" href="tel:' + esc(m.phone_callback.replace(/[^\d+]/g, '')) + '">Call ' + esc(m.phone_callback) + '</a>' : '') +
           '<label class="btn btn-line-dark p-upload">' + (m.photo_path ? 'Change photo' : 'Add photo') + '<input type="file" accept="image/jpeg,image/png,image/webp" data-photo-input hidden></label></div></div>' +
         '<button type="button" class="p-close" data-close aria-label="Back to all members">← All members</button>' +
       '</div>' + profileForm(m, true) +
+      (state.role === 'super_admin' && (!state.me || state.me.id !== m.id) ?
+        '<form class="p-card p-form" data-role-form><h3>Access</h3><p class="p-hint">Pastors and admins can see and edit every member. ' + (m.signed_up ? '' : 'This member can be given a role once they create a password.') + '</p>' +
+        '<label>Role<select name="role"' + (m.signed_up ? '' : ' disabled') + '>' + [['member', 'Member'], ['pastor', 'Pastor'], ['senior_pastor', 'Senior pastor'], ['admin', 'Admin'], ['super_admin', 'Super admin']].map(function (o) { return '<option value="' + o[0] + '"' + ((m.role || 'member') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>' +
+        '<div class="p-save"><button class="btn btn-sand" type="submit"' + (m.signed_up ? '' : ' disabled') + '>Save role</button></div></form>' : '') +
       '<div class="p-card p-danger"><h3>Remove member</h3><p class="p-hint">Deletes this member, their family list and their files. This can’t be undone.</p><button type="button" class="btn p-btn-danger" data-delete-member>Remove ' + esc(m.full_name) + '</button></div>';
     var fresh = d.cloneNode(true); d.parentNode.replaceChild(fresh, d); d = fresh; // drop old listeners
     d.hidden = false; $('#st-browse').hidden = true;
@@ -458,12 +431,16 @@
     d.addEventListener('click', function (e) {
       if (e.target.closest('[data-close]')) { d.hidden = true; $('#st-browse').hidden = false; renderList(); }
       if (e.target.closest('[data-delete-member]') && window.confirm('Remove ' + m.full_name + ' from the church records? This can’t be undone.')) {
-        var files = [m.photo_path, m.baptism_cert_path].filter(Boolean);
-        (files.length ? sb.storage.from(BUCKET).remove(files) : Promise.resolve()).then(function () { return sb.from('members').delete().eq('id', m.id); }).then(function (r) {
-          if (r && r.error) return toast(friendlyError(r.error), 'err');
-          toast('Member removed.'); d.hidden = true; $('#st-browse').hidden = false; loadAll();
-        });
+        api('member_delete', { id: m.id }).then(function () { toast('Member removed.'); d.hidden = true; $('#st-browse').hidden = false; loadAll(); })
+          .catch(function (err) { toast(friendlyError(err), 'err'); });
       }
+    });
+    d.addEventListener('submit', function (e) {
+      if (!e.target.matches('[data-role-form]')) return;
+      e.preventDefault();
+      var role = e.target.role.value;
+      api('set_role', { member_id: m.id, role: role }).then(function () { m.role = role; toast('Role saved.'); })
+        .catch(function (err) { toast(friendlyError(err), 'err'); });
     });
     d.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
@@ -475,13 +452,12 @@
     var row = { full_name: val(f.full_name.value), email: (f.email.value || '').trim().toLowerCase(), home_location: val(f.home_location.value), whatsapp: val(f.whatsapp.value) };
     if (!row.full_name || !row.email) return toast('Please enter a name and email.', 'err');
     busy(btn, true, 'Adding…');
-    sb.from('members').insert(row).select().single().then(function (r) {
+    api('member_add', row).then(function () {
       busy(btn, false);
-      if (r.error) return toast(/duplicate|unique/i.test(r.error.message) ? 'A member with this email already exists.' : friendlyError(r.error), 'err');
       f.reset(); f.closest('details').open = false;
       toast(row.full_name + ' added. They can now create a password on this page with ' + row.email + '.');
       loadAll();
-    });
+    }).catch(function (err) { busy(btn, false); toast(friendlyError(err), 'err'); });
   });
 
   // CSV export for staff
