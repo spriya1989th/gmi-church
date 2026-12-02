@@ -1,0 +1,5 @@
+# lib.php is only included by the API, never served
+<Files "lib.php">
+  Require all denied
+</Files>
+Options -Indexes
