@@ -974,3 +974,26 @@ form .btn { padding: 11px 20px; }
 .word-audio b { color: var(--navy); }
 .word-audio audio { width: 100%; height: 44px; }
 @media (max-width: 720px) { .word-card { grid-template-columns: 1fr; } .word-tabs { display: flex; } .word-tabs button { flex: 1; } }
+
+/* Monthly welcome (compact Word section on the home page) */
+.word-compact { padding-top: clamp(40px, 5vw, 64px); padding-bottom: clamp(40px, 5vw, 64px); }
+.word-compact .word-head { margin-bottom: 18px; }
+.word-compact .word-head h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); }
+.word-compact .word-head .lede { margin: 6px 0 0; font-size: .95rem; }
+.word-compact .word-card { grid-template-columns: 150px minmax(0, 1fr); gap: clamp(16px, 2.5vw, 28px); padding: 16px; border-radius: 18px; max-width: 860px; }
+.word-compact .word-poster { border-radius: 10px; }
+.word-compact .word-info h3 { margin: 4px 0 12px; font-size: 1.2rem; }
+.word-compact .word-tabs { margin-bottom: 12px; }
+.word-compact .word-tabs button { padding: 6px 12px; font-size: .82rem; }
+.word-compact .word-audio { padding: 8px 12px; margin-bottom: 8px; border-radius: 12px; }
+.word-compact .word-audio p { margin: 0 0 4px; font-size: .82rem; }
+.word-compact .word-audio audio { height: 36px; }
+@media (max-width: 560px) {
+  .word-compact .word-card { grid-template-columns: 96px minmax(0, 1fr); }
+  .word-compact .word-tabs { display: inline-flex; }
+}
+.word-compact .word-head { max-width: 860px; }
+@media (min-width: 900px) {
+  .word-compact .word-info { display: grid; grid-template-columns: 1fr 1fr; column-gap: 10px; align-content: start; }
+  .word-compact .word-info > :not(.word-audio) { grid-column: 1 / -1; justify-self: start; }
+}
