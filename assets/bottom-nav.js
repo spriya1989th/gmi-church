@@ -16,6 +16,7 @@
     ['gallery.html', 'Photo gallery', 'Moments from church life'],
     ['videos.html', 'Videos & sermons', 'Messages and worship'],
     ['podcast.html', 'Podcast', 'Reach The Destiny'],
+    ['word.html', 'Hear the Word', 'Posters and audio'],
     ['magazines.html', 'Magazines & newsletters', 'Free in Tamil and Sinhala'],
     ['news.html', 'News & events', 'What\u2019s coming up']
   ];

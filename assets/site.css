@@ -957,3 +957,20 @@ form .btn { padding: 11px 20px; }
   .promise footer { justify-content: center; }
   .promise-watch { flex-basis: 100%; justify-content: center; margin: 4px 0 0; }
 }
+
+/* Hear the Word: posters + audio (home and word.html) */
+.word-head { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: end; justify-content: space-between; margin-bottom: 28px; }
+.word-list { display: grid; gap: 28px; }
+.word-card { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: clamp(20px, 4vw, 48px); align-items: start; background: var(--white); border-radius: 22px; padding: clamp(16px, 2.5vw, 28px); box-shadow: 0 24px 60px -44px rgba(var(--navy-deep-rgb), .5); }
+.word-poster { display: block; border-radius: 14px; overflow: hidden; box-shadow: 0 12px 30px -16px rgba(0, 0, 0, .35); }
+.word-poster img { display: block; width: 100%; height: auto; aspect-ratio: 877 / 1240; object-fit: cover; background: var(--beige); }
+.word-kind { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--green); }
+.word-info h3 { margin: 8px 0 18px; font-size: clamp(1.4rem, 2.6vw, 2rem); color: var(--navy); }
+.word-tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--beige); margin-bottom: 22px; }
+.word-tabs button { border: 0; background: none; font: inherit; font-weight: 600; font-size: .9rem; color: var(--navy); padding: 9px 16px; border-radius: 999px; cursor: pointer; }
+.word-tabs button[aria-selected="true"] { background: var(--navy); color: var(--white); }
+.word-audio { padding: 14px 16px; border-radius: 16px; background: var(--beige); margin-bottom: 12px; }
+.word-audio p { margin: 0 0 8px; font-size: .9rem; color: var(--muted); }
+.word-audio b { color: var(--navy); }
+.word-audio audio { width: 100%; height: 44px; }
+@media (max-width: 720px) { .word-card { grid-template-columns: 1fr; } .word-tabs { display: flex; } .word-tabs button { flex: 1; } }
