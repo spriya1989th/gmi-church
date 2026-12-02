@@ -12,8 +12,8 @@ window.GMI_WORD = [
       { lang: 'English', src: 'assets/word/2026-12-christmas-english.jpg' }
     ],
     audio: [
-      { label: 'Tamil & Sinhala', src: 'assets/word/2026-12-christmas-tamil-sinhala.m4a', length: '13 min' },
-      { label: 'English', src: 'assets/word/2026-12-christmas-english.m4a', length: '15 min' }
+      { label: 'Tamil & Sinhala', src: 'assets/word/2026-12-christmas-tamil-sinhala.mp3', length: '13 min' },
+      { label: 'English', src: 'assets/word/2026-12-christmas-english.mp3', length: '15 min' }
     ]
   }
 ];
